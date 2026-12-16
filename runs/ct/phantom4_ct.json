@@ -1,0 +1,28 @@
+{
+  "prefijo": "phantom4",
+  "proyecciones": 300,
+  "d_ang_grados": 1.2,
+  "angulo_inicial_grados": 270.0,
+  "sid_cm": 65.0,
+  "sdd_cm": 92.3,
+  "npu": 330,
+  "npv": 370,
+  "pixel_cm": 0.0776,
+  "centro_giro_cm_xy": [
+    7.1545000000000005,
+    7.1545000000000005
+  ],
+  "z_fuente_cm": 0.0,
+  "historias_por_proyeccion": 17767831347.222145,
+  "historias_totales": 5330349404166.644,
+  "fraccion_dosis": 1.0,
+  "historias_a_mano": false,
+  "caja_cm_xyz": [
+    14.309000000000001,
+    14.309000000000001,
+    8.32686
+  ],
+  "trabajos": 10,
+  "imagen_patron": "phantom4_ct_imagen.dat_%04d.raw",
+  "aire": "phantom4_ct_aire_imagen.dat.raw"
+}

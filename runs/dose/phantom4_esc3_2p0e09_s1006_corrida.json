@@ -1,0 +1,15 @@
+{
+  "input": "phantom4_esc3_2p0e09_s1006.in",
+  "historias_por_proyeccion": 2000000000.0,
+  "proyecciones": 300,
+  "historias_totales": 600000000000.0,
+  "fotones_medio_cono": 300000000000.0,
+  "dims_roi_xyz": [
+    410,
+    410,
+    411
+  ],
+  "dosis_raw": "phantom4_esc3_2p0e09_s1006_dosis.dat.raw",
+  "incertidumbre_raw": "phantom4_esc3_2p0e09_s1006_dosis.dat_PercentRelError2sigma.raw",
+  "memoria_gpu_gb_aprox": 1.6581576
+}

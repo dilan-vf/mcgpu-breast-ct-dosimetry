@@ -1,0 +1,39 @@
+{
+  "origen": "Zenodo 4529852",
+  "mama": 64,
+  "archivo": "UncompressedBreast64",
+  "dims_xyz": [
+    410,
+    410,
+    411
+  ],
+  "voxel_mm_xyz": [
+    0.349,
+    0.349,
+    0.2026
+  ],
+  "recorte": {
+    "cortes_originales": [
+      25,
+      435
+    ],
+    "quitados_pared": 25,
+    "y": [
+      45,
+      455
+    ],
+    "x": [
+      116,
+      526
+    ]
+  },
+  "voxeles": {
+    "aire": 50524469,
+    "adiposo": 12053649,
+    "glandular": 5065794,
+    "piel": 1445188
+  },
+  "fraccion_glandular_masa": 0.3197186348008465,
+  "fraccion_glandular_masa_convencion_S1": 0.2956079015053607,
+  "orden_npy": "(z, y, x); z = 0 en la pared torácica"
+}

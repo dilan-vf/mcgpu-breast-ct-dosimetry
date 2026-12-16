@@ -1,0 +1,5 @@
+# Keep Unix line endings (LF) in every text file, also on Windows:
+# the .sh and .slurm scripts run on Linux (Kabré) and break with CRLF.
+* text=auto eol=lf
+*.png binary
+*.gz binary

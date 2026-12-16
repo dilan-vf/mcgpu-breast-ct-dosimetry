@@ -1,0 +1,48 @@
+# >>>> INPUT FILE FOR MC-GPU v1.3 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+#  Hackaton HPC School 2026 - CT de mama simulado (proyecciones para reconstruir)
+#  Trabajo 5 de 10: proyecciones 120 a 149 (413.40 a 449.40 grados)
+#
+#[SECTION SIMULATION CONFIG v.2009-05-12]
+1.776783e+10                    # TOTAL NUMBER OF HISTORIES, OR SIMULATION TIME IN SECONDS IF VALUE < 100000
+2005                       # RANDOM SEED (ranecu PRNG)
+0                               # GPU NUMBER TO USE WHEN MPI IS NOT USED, OR TO BE AVOIDED IN MPI RUNS
+128                             # GPU THREADS PER CUDA BLOCK (multiple of 32)
+2350                             # SIMULATED HISTORIES PER GPU THREAD
+
+#[SECTION SOURCE v.2011-07-12]
+W49kV_HVL1.41mmAl.spc           # X-RAY ENERGY SPECTRUM FILE
+7.15450 -57.84550 0.00000         # SOURCE POSITION: X Y Z [cm]
+0.0  1.0  0.0                   # SOURCE DIRECTION COSINES: U V W
+-1.0 -1.0                       # POLAR AND AZIMUTHAL APERTURES FOR THE FAN BEAM [degrees] (input negative to cover the whole detector)
+
+#[SECTION IMAGE DETECTOR v.2009-12-02]
+phantom4_ct_imagen.dat          # OUTPUT IMAGE FILE NAME
+330 370                         # NUMBER OF PIXELS IN THE IMAGE: Nx Nz
+25.6080 28.7120                   # IMAGE SIZE (width, height): Dx Dz [cm]
+92.300                          # SOURCE-TO-DETECTOR DISTANCE (detector set in front of the source, perpendicular to the initial direction)
+
+#[SECTION CT SCAN TRAJECTORY v.2011-10-25]
+300                             # NUMBER OF PROJECTIONS (beam must be perpendicular to Z axis, set to 1 for a single projection)
+1.200000                        # ANGLE BETWEEN PROJECTIONS [degrees] (360/num_projections for full CT)
+413.400000 449.400000                      # ANGLES OF INTEREST (projections outside the input interval will be skipped)
+65.000                          # SOURCE-TO-ROTATION AXIS DISTANCE (rotation radius, axis parallel to Z)
+0.0                             # VERTICAL TRANSLATION BETWEEN PROJECTIONS (HELICAL SCAN)
+
+#[SECTION DOSE DEPOSITION v.2012-12-12]
+YES                             # TALLY MATERIAL DOSE? [YES/NO] (electrons not transported, x-ray energy locally deposited at interaction)
+NO                              # TALLY 3D VOXEL DOSE? [YES/NO] (dose measured separately for each voxel)
+phantom4_ct_dosis.dat           # OUTPUT VOXEL DOSE FILE NAME
+1 1                             # VOXEL DOSE ROI: X-index min max (first voxel has index 1)
+1 1                             # VOXEL DOSE ROI: Y-index min max
+1 1                             # VOXEL DOSE ROI: Z-index min max
+
+#[SECTION VOXELIZED GEOMETRY FILE v.2009-11-30]
+phantom4.vox.gz                 # VOXEL GEOMETRY FILE (penEasy 2008 format; .gz accepted)
+
+#[SECTION MATERIAL FILE LIST v.2009-11-30]
+materiales/air__5-120keV.mcgpu.gz                   # material 1: aire
+materiales/adipose__5-120keV.mcgpu.gz               # material 2: adiposo
+materiales/glandular__5-120keV.mcgpu.gz             # material 3: glandular
+materiales/skin__5-120keV.mcgpu.gz                  # material 4: piel
+
+# >>>> END INPUT FILE >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
