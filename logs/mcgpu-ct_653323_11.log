@@ -1,0 +1,152 @@
+== Nodo: nukwa-06.cnca  Partición: nukwa-l40s  Tarea: 11  Entrada: phantom4_ct_aire.in
+NVIDIA L40S, 610.57.04, 46068 MiB
+Thu Dec 10 15:37:15 CST 2026
+
+
+     *****************************************************************************
+     ***         MC-GPU, version 1.3 (http://code.google.com/p/mcgpu/)         ***
+     ***                                                                       ***
+     ***  A. Badal and A. Badano, "Accelerating Monte Carlo simulations of     *** 
+     ***  photon transport in a voxelized geometry using a massively parallel  *** 
+     ***  Graphics Processing Unit", Medical Physics 36, pp. 4878–4880 (2009)  ***
+     ***                                                                       ***
+     ***                     Andreu Badal (Andreu.Badal-Soler@fda.hhs.gov)     ***
+     *****************************************************************************
+
+****** Code execution started on: Thu Dec 10 15:37:15 2026
+
+
+
+             *** CUDA SIMULATION IN THE GPU ***
+
+    -- INITIALIZATION phase:
+
+    -- Reading the input file 'phantom4_ct_aire.in':
+       Material dose deposition tally ENABLED.
+       3D voxel dose deposition tally DISABLED.
+
+       Source pointing to (0,1,0): detector not rotated, initial location in voxels found faster.
+       Array for 4 scatter images correctly allocated (122100 pixels, 3.726196 Mbytes)
+    -- Reading the energy spectrum and initializing the Walker aliasing sampling algorithm.
+              x-ray tracks to simulate = 71071330000
+                   initial random seed = 3000
+      azimuthal (phi), polar apertures = 15.795513 , 17.681473 degrees
+                   focal spot position = (7.154500, -57.845501, 0.000000)
+                      source direction = (0.000000, 1.000000, 0.000000)
+                  initial angle from X = 0.000000
+              source-detector distance = 92.300003 cm
+                       detector center = (7.154500, 34.454502, 0.000000)
+           detector low corner (at +Y) = (-5.649500, 34.454502, -14.356000)
+                number of pixels image = 330x370 = 122100
+                            pixel size = 0.078x0.078 cm
+                 number of projections = 1
+                      Input voxel file = aire.vox.gz
+                     Output image file = phantom4_ct_aire_imagen.dat
+
+                  Energy spectrum file = W49kV_HVL1.41mmAl.spc
+            number of energy bins read = 88
+             minimum, maximum energies = 5.000, 49.000 keV
+                  mean energy spectrum = 30.526 keV
+
+
+    -- Reading voxel file 'aire.vox.gz':
+       Number of voxels in the input geometry file: 1 x 1 x 1 =  1
+       Size of the input voxels: 0.100000 x 0.100000 x 0.100000 cm  (voxel volume=0.001000 cm^3)
+       Voxel bounding box size: 0.100000 x 0.100000 x 0.100000 cm
+
+    -- Initializing the voxel material and density vector (0.000008 Mbytes)...
+       Total number of voxels read: 1
+       Total CPU memory allocated for voxels vector and data structures = 5.195410 Mbytes
+
+    -- Reading the material data files (MAX_MATERIALS=15):
+         Mat 1: File 'materiales/air__5-120keV.mcgpu.gz'
+                Nominal density = 0.001205 g/cm^3; Max density in voxels = 0.001225 g/cm^3
+                Number of energy values in the mean free path database: 23002.
+                Linear interpolation data correctly allocated (8.072601 Mbytes)
+                Lowest energy first bin = 5000.000000 eV, last bin = 120005.000000 eV; bin width = 5.000000 eV
+         Mat 2: File 'materiales/adipose__5-120keV.mcgpu.gz'
+                This material is not used in any voxel.
+         Mat 3: File 'materiales/glandular__5-120keV.mcgpu.gz'
+                This material is not used in any voxel.
+         Mat 4: File 'materiales/skin__5-120keV.mcgpu.gz'
+                This material is not used in any voxel.
+
+       ==> CUDA: 1 CUDA enabled GPU detected! Using device #0: "NVIDIA L40S"
+                 Compute capability: 8.9, Number multiprocessors: 142, Number cores: 18176
+                 Clock rate: 2.52 GHz, Global memory: 45486.375 Mbyte, Constant memory: 64.00 kbyte
+                 Shared memory per block: 48.00 kbyte, Registers per block: 64.00 kbyte
+                 CUDA Driver Version: 13.30, Runtime Version: 12.40
+
+       ==> CUDA: Constant data successfully copied to the device. CONSTANT memory used: 0.246094 kbytes (0.4%)
+       ==> CUDA: Device global memory correctly allocated. GLOBAL memory used: 13.267952 Mbytes (0.0%)
+       ==> CUDA: Launching kernel to initialize the device image to 0: number of blocks = 954, threads per block = 128
+                 Time spent allocating and copying memory to the device: 0.001914 s
+
+    -- INITIALIZATION finished: elapsed time = 0.233 s. 
+
+
+
+    -- MONTE CARLO LOOP phase. Time: Thu Dec 10 15:37:16 2026
+
+
+
+          WARNING: 2350 hist per thread would produce 236275 CUDA blocks, more than the maximum value of 65535. Increasing to 8543 hist to run exactly 65000 blocks in the GPU.
+
+        ==> CUDA: Executing 65000 blocks of 128 threads, with 8543 histories in each thread: 71077760000 histories in total (random seed: 3000).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              Simulated x rays:    71077760000
+              Simulation time [s]: 1.32
+              Speed [x-rays/s]:    53674825124.66
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  100.000%
+              Maximum energy detected in pixel 64832: (x,y)=(152,196). Maximum pixel value = 42.600705 eV/cm^2
+
+       ==> CUDA: Time freeing the device memory and ending the GPU threads: 0.070283 s
+
+
+          *** MATERIALS TOTAL DOSE TALLY REPORT ***
+
+              Dose deposited in each material defined in the input file (tallied directly per material, not per voxel):
+              The results of this tally should be equal to the voxel tally doses for an ROI covering all voxels.
+
+  [MAT]  [DOSE eV/g/hist]  [2*std_dev]  [Rel_error 2*std_dev, %]  [E_dep eV/hist]  [MASS_TOTAL g]
+ =================================================================================================
+	1	22.13824		5.11862		23.12		0.00		0.00000
+	2	-nan		-nan		0.00		0.00		0.00000
+	3	-nan		-nan		0.00		0.00		0.00000
+	4	-nan		-nan		0.00		0.00		0.00000
+
+     WARNING: it is possible that the unsigned long long int counter used to tally the standard deviation overflowed (>2^64).
+              The standard deviation may be incorrectly measured, but it will surely be very small (<< 1%).
+              Max counter (mat=1): E_dep = 192758249 , E_dep^2 = 49657495658
+
+
+
+       ==> CUDA: Time reporting the dose data: 0.000018 s
+
+
+
+    -- SIMULATION FINISHED!
+
+
+       ****** TOTAL SIMULATION PERFORMANCE (including initialization and reporting) ******
+
+          >>> Execution time including initialization, transport and report: 1.794 s.
+          >>> Time spent in the Monte Carlo transport only: 1.324 s.
+          >>> Time spent in initialization, reporting and clean up: 0.469 s.
+
+          >>> Total number of simulated x rays:  71077760000
+          >>> Total speed (using 1 thread, including initialization time) [x-rays/s]:  39630556635.07
+
+
+****** Code execution finished on: Thu Dec 10 15:37:17 2026
+
+
+
+real	0m2.122s
+user	0m1.568s
+sys	0m0.249s
+Thu Dec 10 15:37:17 CST 2026
+Proyecciones .raw en la carpeta: 166 de 300

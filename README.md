@@ -93,6 +93,22 @@ sbatch kabre/analisis.slurm
 
 The repository already includes the converted phantom (`phantom4.vox.gz`), the spectrum and the exact input files used (`runs/dose/` and `runs/ct/`); copy those inputs to the repository root to run them. Partition names and modules in `kabre/` are specific to Kabré.
 
+## Run logs
+
+`logs/` holds the original Slurm output of every run on Kabré, and `logs/sacct_trabajos.txt` the job accounting exported with `sacct` (node, start, end and elapsed time; cluster local time).
+
+| Log files | What they contain |
+| --- | --- |
+| `mcgpu-prueba_652146.log`, `mcgpu-prueba_652147.log` | Short test runs on the V100 and the L40S |
+| `mcgpu-lote_652476_1..4.log` | Dose batches 1–4 (Tesla V100) |
+| `mcgpu-lote_652477_5..10.log` | Dose batches 5–10 (NVIDIA L40S) |
+| `mcgpu-analisis_652552.log` | Batch averaging, uncertainty and the dose statistics reported above |
+| `vista3d_*.log` | 3D renderings |
+| `mcgpu-ct_653323_*.log`, `mcgpu-ct_653324_*.log` | Simulated CT projections (L40S: tasks 1–6 and the air scan, 11; V100: tasks 7–10) |
+| `ct-recon_653773.log`, `ct-recon_653774.log` | FDK reconstruction and OpenMP thread sweep, with 20 and 40 logical CPUs |
+
+The performance table can be regenerated from them with `bash kabre/resumen_tiempos.sh logs/mcgpu-lote_*.log`.
+
 ## Implementation notes
 
 - **Histories per projection.** The first number in an MC-GPU v1.3 input file is simulated in every projection.
@@ -110,6 +126,7 @@ The repository already includes the converted phantom (`phantom4.vox.gz`), the s
 ├── materiales/                   material files for air, adipose, glandular tissue and skin
 ├── runs/                         exact MC-GPU inputs used for the dose and CT runs
 ├── results/                      CT reconstruction summary and OpenMP scaling data
+├── logs/                         Slurm output of every run and sacct job accounting
 ├── figures/                      figures shown in this README
 ├── docs/index.html               interactive 3D viewer (GitHub Pages)
 └── pruebas/                      end-to-end test with a synthetic phantom

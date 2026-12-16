@@ -21,3 +21,6 @@ uncompressed_dicom/
 phantom4_*.in
 phantom4_*_corrida.json
 !runs/**
+
+# Cluster logs of the runs reported in the README are kept
+!logs/*.log

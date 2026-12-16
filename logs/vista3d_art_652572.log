@@ -1,0 +1,7 @@
+/opt/intel/intelpython37/lib/python3.7/site-packages/scipy/ndimage/interpolation.py:611: UserWarning: From scipy 0.13.0, the output shape of zoom() is calculated with round() instead of int() - for these inputs the size of the returned array has changed.
+  "the returned array has changed.", UserWarning)
+Volumen del render: 410 x 410 x 239 vóxeles cúbicos de 0.349 mm
+  Brillo acumulado: mediana 2.88, percentil 99.5 = 7.01 (en superficies opacas el brillo es igual a la dosis en mGy)
+  Vista 3D: 329 x 306 píxeles
+  Vista 3D con corte lateral: 315 x 306 píxeles
+Escrito phantom4_vista3d_articulo.png

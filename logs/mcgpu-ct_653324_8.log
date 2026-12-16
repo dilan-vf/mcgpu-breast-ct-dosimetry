@@ -1,0 +1,1615 @@
+== Nodo: nukwa-01.cnca  Partición: nukwa-v100  Tarea: 8  Entrada: phantom4_ct_t08.in
+Tesla V100-PCIE-32GB, 570.124.06, 32768 MiB
+Thu Dec 10 16:52:58 CST 2026
+
+
+     *****************************************************************************
+     ***         MC-GPU, version 1.3 (http://code.google.com/p/mcgpu/)         ***
+     ***                                                                       ***
+     ***  A. Badal and A. Badano, "Accelerating Monte Carlo simulations of     *** 
+     ***  photon transport in a voxelized geometry using a massively parallel  *** 
+     ***  Graphics Processing Unit", Medical Physics 36, pp. 4878–4880 (2009)  ***
+     ***                                                                       ***
+     ***                     Andreu Badal (Andreu.Badal-Soler@fda.hhs.gov)     ***
+     *****************************************************************************
+
+****** Code execution started on: Thu Dec 10 16:52:58 2026
+
+
+
+             *** CUDA SIMULATION IN THE GPU ***
+
+    -- INITIALIZATION phase:
+
+    -- Reading the input file 'phantom4_ct_t08.in':
+       Material dose deposition tally ENABLED.
+       3D voxel dose deposition tally DISABLED.
+
+       Rotations from the input direction to +Y [deg]: rotZ = -0.000003 , rotX = 0.000003
+       Rotations from +Y to the input direction for the fan beam source model [deg]: rotZ = 0.000003 , rotX = -0.000003
+       Array for 4 scatter images correctly allocated (122100 pixels, 3.726196 Mbytes)
+    -- Reading the energy spectrum and initializing the Walker aliasing sampling algorithm.
+              x-ray tracks to simulate = 17767830000
+                   initial random seed = 2008
+      azimuthal (phi), polar apertures = 15.795513 , 17.681473 degrees
+                   focal spot position = (7.154500, -57.845501, 0.000000)
+                      source direction = (0.000000, 1.000000, 0.000000)
+                  initial angle from X = 270.000000
+              source-detector distance = 92.300003 cm
+                       detector center = (7.154500, 34.454502, 0.000000)
+           detector low corner (at +Y) = (-5.649498, 34.454502, -14.355998)
+                number of pixels image = 330x370 = 122100
+                            pixel size = 0.078x0.078 cm
+                 number of projections = 300
+         source-rotation axis-distance = 65.000000 cm
+             angle between projections = 1.200000
+            angular region of interest = [521.399990,557.400010] degrees
+   vertical translation per projection = 0.000000 cm
+                      Input voxel file = phantom4.vox.gz
+                     Output image file = phantom4_ct_imagen.dat
+
+                  Energy spectrum file = W49kV_HVL1.41mmAl.spc
+            number of energy bins read = 88
+             minimum, maximum energies = 5.000, 49.000 keV
+                  mean energy spectrum = 30.526 keV
+
+
+    -- Setting the sources and detectors for the 300 CT projections (MAX_NUM_PROJECTIONS=720):
+         << Projection #1 >> initial_angle=270.00000000 , D_angle=1.20000000
+                             Source direction=(0.00000000,1.00000000,0.00000000), position=(7.15450001,-57.84550095,0.00000000)
+         << Projection #2 >> current_angle=271.20000000 degrees (rotation around Z axis = -1.19999844)
+                             Source direction = (-0.02094242,0.99978065,0.00000000) , position = (8.51575756,-57.83124542,0.00000000)
+         << Projection #3 >> current_angle=272.40000000 degrees (rotation around Z axis = -2.40000121)
+                             Source direction = (-0.04187565,0.99912286,0.00000000) , position = (9.87641716,-57.78848648,0.00000000)
+         << Projection #4 >> current_angle=273.60000000 degrees (rotation around Z axis = -3.59999714)
+                             Source direction = (-0.06279052,0.99802673,0.00000000) , position = (11.23588371,-57.71723938,0.00000000)
+         << Projection #5 >> current_angle=274.80000000 degrees (rotation around Z axis = -4.79999991)
+                             Source direction = (-0.08367785,0.99649286,0.00000000) , position = (12.59356022,-57.61753845,0.00000000)
+         << Projection #6 >> current_angle=276.00000000 degrees (rotation around Z axis = -6.00000267)
+                             Source direction = (-0.10452846,0.99452192,0.00000000) , position = (13.94884968,-57.48942566,0.00000000)
+         << Projection #7 >> current_angle=277.20000000 degrees (rotation around Z axis = -7.19999861)
+                             Source direction = (-0.12533322,0.99211472,0.00000000) , position = (15.30115986,-57.33295822,0.00000000)
+         << Projection #8 >> current_angle=278.40000000 degrees (rotation around Z axis = -8.40000137)
+                             Source direction = (-0.14608303,0.98927236,0.00000000) , position = (16.64989662,-57.14820099,0.00000000)
+         << Projection #9 >> current_angle=279.60000000 degrees (rotation around Z axis = -9.60000414)
+                             Source direction = (-0.16676876,0.98599601,0.00000000) , position = (17.99446869,-56.93524170,0.00000000)
+         << Projection #10 >> current_angle=280.80000000 degrees (rotation around Z axis = -10.80000007)
+                             Source direction = (-0.18738133,0.98228723,0.00000000) , position = (19.33428574,-56.69417191,0.00000000)
+         << Projection #11 >> current_angle=282.00000000 degrees (rotation around Z axis = -12.00000284)
+                             Source direction = (-0.20791170,0.97814763,0.00000000) , position = (20.66876030,-56.42509460,0.00000000)
+         << Projection #12 >> current_angle=283.20000000 degrees (rotation around Z axis = -13.19999877)
+                             Source direction = (-0.22835088,0.97357893,0.00000000) , position = (21.99730682,-56.12812805,0.00000000)
+         << Projection #13 >> current_angle=284.40000000 degrees (rotation around Z axis = -14.40000154)
+                             Source direction = (-0.24868992,0.96858317,0.00000000) , position = (23.31934357,-55.80340576,0.00000000)
+         << Projection #14 >> current_angle=285.60000000 degrees (rotation around Z axis = -15.59999747)
+                             Source direction = (-0.26891983,0.96316254,0.00000000) , position = (24.63428879,-55.45106888,0.00000000)
+         << Projection #15 >> current_angle=286.80000000 degrees (rotation around Z axis = -16.80000024)
+                             Source direction = (-0.28903180,0.95731950,0.00000000) , position = (25.94156647,-55.07126999,0.00000000)
+         << Projection #16 >> current_angle=288.00000000 degrees (rotation around Z axis = -18.00000301)
+                             Source direction = (-0.30901700,0.95105654,0.00000000) , position = (27.24060440,-54.66417313,0.00000000)
+         << Projection #17 >> current_angle=289.20000000 degrees (rotation around Z axis = -19.19999894)
+                             Source direction = (-0.32886663,0.94437635,0.00000000) , position = (28.53083229,-54.22996521,0.00000000)
+         << Projection #18 >> current_angle=290.40000000 degrees (rotation around Z axis = -20.40000171)
+                             Source direction = (-0.34857208,0.93728197,0.00000000) , position = (29.81168365,-53.76882935,0.00000000)
+         << Projection #19 >> current_angle=291.60000000 degrees (rotation around Z axis = -21.60000447)
+                             Source direction = (-0.36812457,0.92977649,0.00000000) , position = (31.08259583,-53.28097153,0.00000000)
+         << Projection #20 >> current_angle=292.80000000 degrees (rotation around Z axis = -22.80000041)
+                             Source direction = (-0.38751560,0.92186314,0.00000000) , position = (32.34301376,-52.76660538,0.00000000)
+         << Projection #21 >> current_angle=294.00000000 degrees (rotation around Z axis = -23.99999634)
+                             Source direction = (-0.40673664,0.91354549,0.00000000) , position = (33.59238052,-52.22595596,0.00000000)
+         << Projection #22 >> current_angle=295.20000000 degrees (rotation around Z axis = -25.20000594)
+                             Source direction = (-0.42577931,0.90482706,0.00000000) , position = (34.83015442,-51.65925980,0.00000000)
+         << Projection #23 >> current_angle=296.40000000 degrees (rotation around Z axis = -26.40000187)
+                             Source direction = (-0.44463518,0.89571178,0.00000000) , position = (36.05578613,-51.06676483,0.00000000)
+         << Projection #24 >> current_angle=297.60000000 degrees (rotation around Z axis = -27.59999781)
+                             Source direction = (-0.46329603,0.88620359,0.00000000) , position = (37.26874161,-50.44873428,0.00000000)
+         << Projection #25 >> current_angle=298.80000000 degrees (rotation around Z axis = -28.79999374)
+                             Source direction = (-0.48175371,0.87630665,0.00000000) , position = (38.46849060,-49.80543518,0.00000000)
+         << Projection #26 >> current_angle=300.00000000 degrees (rotation around Z axis = -30.00000334)
+                             Source direction = (-0.50000000,0.86602539,0.00000000) , position = (39.65449905,-49.13715363,0.00000000)
+         << Projection #27 >> current_angle=301.20000000 degrees (rotation around Z axis = -31.19999927)
+                             Source direction = (-0.51802701,0.85536426,0.00000000) , position = (40.82625580,-48.44417953,0.00000000)
+         << Projection #28 >> current_angle=302.40000000 degrees (rotation around Z axis = -32.39999521)
+                             Source direction = (-0.53582680,0.84432793,0.00000000) , position = (41.98324203,-47.72681427,0.00000000)
+         << Projection #29 >> current_angle=303.60000000 degrees (rotation around Z axis = -33.60000481)
+                             Source direction = (-0.55339158,0.83292127,0.00000000) , position = (43.12495041,-46.98538208,0.00000000)
+         << Projection #30 >> current_angle=304.80000000 degrees (rotation around Z axis = -34.80000074)
+                             Source direction = (-0.57071358,0.82114923,0.00000000) , position = (44.25088120,-46.22019958,0.00000000)
+         << Projection #31 >> current_angle=306.00000000 degrees (rotation around Z axis = -35.99999668)
+                             Source direction = (-0.58778524,0.80901700,0.00000000) , position = (45.36054230,-45.43160629,0.00000000)
+         << Projection #32 >> current_angle=307.20000000 degrees (rotation around Z axis = -37.20000627)
+                             Source direction = (-0.60459912,0.79652989,0.00000000) , position = (46.45344162,-44.61994553,0.00000000)
+         << Projection #33 >> current_angle=308.40000000 degrees (rotation around Z axis = -38.40000221)
+                             Source direction = (-0.62114781,0.78369343,0.00000000) , position = (47.52910614,-43.78557587,0.00000000)
+         << Projection #34 >> current_angle=309.60000000 degrees (rotation around Z axis = -39.59999814)
+                             Source direction = (-0.63742399,0.77051324,0.00000000) , position = (48.58705902,-42.92886353,0.00000000)
+         << Projection #35 >> current_angle=310.80000000 degrees (rotation around Z axis = -40.80000774)
+                             Source direction = (-0.65342063,0.75699502,0.00000000) , position = (49.62683868,-42.05017853,0.00000000)
+         << Projection #36 >> current_angle=312.00000000 degrees (rotation around Z axis = -42.00000367)
+                             Source direction = (-0.66913062,0.74314481,0.00000000) , position = (50.64799118,-41.14991379,0.00000000)
+         << Projection #37 >> current_angle=313.20000000 degrees (rotation around Z axis = -43.19999961)
+                             Source direction = (-0.68454713,0.72896862,0.00000000) , position = (51.65006256,-40.22846222,0.00000000)
+         << Projection #38 >> current_angle=314.40000000 degrees (rotation around Z axis = -44.40000920)
+                             Source direction = (-0.69966334,0.71447265,0.00000000) , position = (52.63261795,-39.28622437,0.00000000)
+         << Projection #39 >> current_angle=315.60000000 degrees (rotation around Z axis = -45.59999148)
+                             Source direction = (-0.71447265,0.69966334,0.00000000) , position = (53.59522247,-38.32361984,0.00000000)
+         << Projection #40 >> current_angle=316.80000000 degrees (rotation around Z axis = -46.80000107)
+                             Source direction = (-0.72896862,0.68454713,0.00000000) , position = (54.53746033,-37.34106445,0.00000000)
+         << Projection #41 >> current_angle=318.00000000 degrees (rotation around Z axis = -47.99999701)
+                             Source direction = (-0.74314481,0.66913062,0.00000000) , position = (55.45891190,-36.33898926,0.00000000)
+         << Projection #42 >> current_angle=319.20000000 degrees (rotation around Z axis = -49.20000661)
+                             Source direction = (-0.75699508,0.65342057,0.00000000) , position = (56.35918045,-35.31784058,0.00000000)
+         << Projection #43 >> current_angle=320.40000000 degrees (rotation around Z axis = -50.40000254)
+                             Source direction = (-0.77051324,0.63742399,0.00000000) , position = (57.23786163,-34.27806091,0.00000000)
+         << Projection #44 >> current_angle=321.60000000 degrees (rotation around Z axis = -51.59999848)
+                             Source direction = (-0.78369343,0.62114781,0.00000000) , position = (58.09457397,-33.22010803,0.00000000)
+         << Projection #45 >> current_angle=322.80000000 degrees (rotation around Z axis = -52.79999441)
+                             Source direction = (-0.79652989,0.60459912,0.00000000) , position = (58.92894363,-32.14444351,0.00000000)
+         << Projection #46 >> current_angle=324.00000000 degrees (rotation around Z axis = -54.00000401)
+                             Source direction = (-0.80901700,0.58778524,0.00000000) , position = (59.74060440,-31.05154228,0.00000000)
+         << Projection #47 >> current_angle=325.20000000 degrees (rotation around Z axis = -55.19999994)
+                             Source direction = (-0.82114923,0.57071358,0.00000000) , position = (60.52919769,-29.94188309,0.00000000)
+         << Projection #48 >> current_angle=326.40000000 degrees (rotation around Z axis = -56.39999588)
+                             Source direction = (-0.83292127,0.55339158,0.00000000) , position = (61.29438019,-28.81595230,0.00000000)
+         << Projection #49 >> current_angle=327.60000000 degrees (rotation around Z axis = -57.60000547)
+                             Source direction = (-0.84432793,0.53582680,0.00000000) , position = (62.03581619,-27.67424202,0.00000000)
+         << Projection #50 >> current_angle=328.80000000 degrees (rotation around Z axis = -58.80000141)
+                             Source direction = (-0.85536426,0.51802695,0.00000000) , position = (62.75317764,-26.51725578,0.00000000)
+         << Projection #51 >> current_angle=330.00000000 degrees (rotation around Z axis = -59.99999734)
+                             Source direction = (-0.86602539,0.50000000,0.00000000) , position = (63.44615173,-25.34550095,0.00000000)
+         << Projection #52 >> current_angle=331.20000000 degrees (rotation around Z axis = -61.20000694)
+                             Source direction = (-0.87630665,0.48175368,0.00000000) , position = (64.11443329,-24.15949059,0.00000000)
+         << Projection #53 >> current_angle=332.40000000 degrees (rotation around Z axis = -62.40000287)
+                             Source direction = (-0.88620359,0.46329600,0.00000000) , position = (64.75773621,-22.95974350,0.00000000)
+         << Projection #54 >> current_angle=333.60000000 degrees (rotation around Z axis = -63.59999881)
+                             Source direction = (-0.89571178,0.44463518,0.00000000) , position = (65.37576294,-21.74678802,0.00000000)
+         << Projection #55 >> current_angle=334.80000000 degrees (rotation around Z axis = -64.79999475)
+                             Source direction = (-0.90482706,0.42577925,0.00000000) , position = (65.96826172,-20.52115440,0.00000000)
+         << Projection #56 >> current_angle=336.00000000 degrees (rotation around Z axis = -66.00000434)
+                             Source direction = (-0.91354549,0.40673661,0.00000000) , position = (66.53495789,-19.28338242,0.00000000)
+         << Projection #57 >> current_angle=337.20000000 degrees (rotation around Z axis = -67.20000028)
+                             Source direction = (-0.92186314,0.38751557,0.00000000) , position = (67.07560730,-18.03401375,0.00000000)
+         << Projection #58 >> current_angle=338.40000000 degrees (rotation around Z axis = -68.39999621)
+                             Source direction = (-0.92977649,0.36812454,0.00000000) , position = (67.58997345,-16.77359772,0.00000000)
+         << Projection #59 >> current_angle=339.60000000 degrees (rotation around Z axis = -69.60000581)
+                             Source direction = (-0.93728197,0.34857205,0.00000000) , position = (68.07782745,-15.50268364,0.00000000)
+         << Projection #60 >> current_angle=340.80000000 degrees (rotation around Z axis = -70.80000174)
+                             Source direction = (-0.94437635,0.32886663,0.00000000) , position = (68.53896332,-14.22183323,0.00000000)
+         << Projection #61 >> current_angle=342.00000000 degrees (rotation around Z axis = -72.00001134)
+                             Source direction = (-0.95105654,0.30901700,0.00000000) , position = (68.97317505,-12.93160534,0.00000000)
+         << Projection #62 >> current_angle=343.20000000 degrees (rotation around Z axis = -73.19999361)
+                             Source direction = (-0.95731950,0.28903180,0.00000000) , position = (69.38026428,-11.63256741,0.00000000)
+         << Projection #63 >> current_angle=344.40000000 degrees (rotation around Z axis = -74.39998955)
+                             Source direction = (-0.96316254,0.26891986,0.00000000) , position = (69.76006317,-10.32528973,0.00000000)
+         << Projection #64 >> current_angle=345.60000000 degrees (rotation around Z axis = -75.59999914)
+                             Source direction = (-0.96858317,0.24868989,0.00000000) , position = (70.11240387,-9.01034355,0.00000000)
+         << Projection #65 >> current_angle=346.80000000 degrees (rotation around Z axis = -76.80000874)
+                             Source direction = (-0.97357893,0.22835086,0.00000000) , position = (70.43712616,-7.68830729,0.00000000)
+         << Projection #66 >> current_angle=348.00000000 degrees (rotation around Z axis = -78.00000468)
+                             Source direction = (-0.97814763,0.20791169,0.00000000) , position = (70.73409271,-6.35976076,0.00000000)
+         << Projection #67 >> current_angle=349.20000000 degrees (rotation around Z axis = -79.20001427)
+                             Source direction = (-0.98228723,0.18738130,0.00000000) , position = (71.00317383,-5.02528620,0.00000000)
+         << Projection #68 >> current_angle=350.40000000 degrees (rotation around Z axis = -80.40001021)
+                             Source direction = (-0.98599601,0.16676876,0.00000000) , position = (71.24423981,-3.68546939,0.00000000)
+         << Projection #69 >> current_angle=351.60000000 degrees (rotation around Z axis = -81.60000614)
+                             Source direction = (-0.98927236,0.14608304,0.00000000) , position = (71.45719910,-2.34089780,0.00000000)
+         << Projection #70 >> current_angle=352.80000000 degrees (rotation around Z axis = -82.80001574)
+                             Source direction = (-0.99211472,0.12533323,0.00000000) , position = (71.64195251,-0.99216115,0.00000000)
+         << Projection #71 >> current_angle=354.00000000 degrees (rotation around Z axis = -84.00001167)
+                             Source direction = (-0.99452192,0.10452846,0.00000000) , position = (71.79842377,0.36014894,0.00000000)
+         << Projection #72 >> current_angle=355.20000000 degrees (rotation around Z axis = -85.20000761)
+                             Source direction = (-0.99649286,0.08367784,0.00000000) , position = (71.92653656,1.71543920,0.00000000)
+         << Projection #73 >> current_angle=356.40000000 degrees (rotation around Z axis = -86.40000354)
+                             Source direction = (-0.99802673,0.06279052,0.00000000) , position = (72.02623749,3.07311535,0.00000000)
+         << Projection #74 >> current_angle=357.60000000 degrees (rotation around Z axis = -87.60004046)
+                             Source direction = (-0.99912286,0.04187566,0.00000000) , position = (72.09748077,4.43258142,0.00000000)
+         << Projection #75 >> current_angle=358.80000000 degrees (rotation around Z axis = -88.80009104)
+                             Source direction = (-0.99978065,0.02094242,0.00000000) , position = (72.14024353,5.79324198,0.00000000)
+         << Projection #76 >> current_angle=-0.00000000 degrees (rotation around Z axis = -90.00000501)
+                             Source direction = (-1.00000000,0.00000000,0.00000000) , position = (72.15450287,7.15449905,0.00000000)
+         << Projection #77 >> current_angle=1.20000000 degrees (rotation around Z axis = 268.80009104)
+                             Source direction = (-0.99978065,-0.02094243,0.00000000) , position = (72.14024353,8.51575661,0.00000000)
+         << Projection #78 >> current_angle=2.40000000 degrees (rotation around Z axis = 267.60004046)
+                             Source direction = (-0.99912286,-0.04187565,0.00000000) , position = (72.09748077,9.87641621,0.00000000)
+         << Projection #79 >> current_angle=3.60000000 degrees (rotation around Z axis = 266.40000354)
+                             Source direction = (-0.99802673,-0.06279052,0.00000000) , position = (72.02623749,11.23588276,0.00000000)
+         << Projection #80 >> current_angle=4.80000000 degrees (rotation around Z axis = 265.20000761)
+                             Source direction = (-0.99649286,-0.08367785,0.00000000) , position = (71.92653656,12.59355927,0.00000000)
+         << Projection #81 >> current_angle=6.00000000 degrees (rotation around Z axis = 264.00001167)
+                             Source direction = (-0.99452192,-0.10452846,0.00000000) , position = (71.79842377,13.94884872,0.00000000)
+         << Projection #82 >> current_angle=7.20000000 degrees (rotation around Z axis = 262.80001574)
+                             Source direction = (-0.99211472,-0.12533323,0.00000000) , position = (71.64195251,15.30115891,0.00000000)
+         << Projection #83 >> current_angle=8.40000000 degrees (rotation around Z axis = 261.60000614)
+                             Source direction = (-0.98927236,-0.14608306,0.00000000) , position = (71.45719910,16.64989662,0.00000000)
+         << Projection #84 >> current_angle=9.60000000 degrees (rotation around Z axis = 260.40001021)
+                             Source direction = (-0.98599601,-0.16676874,0.00000000) , position = (71.24423981,17.99446678,0.00000000)
+         << Projection #85 >> current_angle=10.80000000 degrees (rotation around Z axis = 259.20001427)
+                             Source direction = (-0.98228723,-0.18738130,0.00000000) , position = (71.00317383,19.33428383,0.00000000)
+         << Projection #86 >> current_angle=12.00000000 degrees (rotation around Z axis = 258.00000468)
+                             Source direction = (-0.97814763,-0.20791169,0.00000000) , position = (70.73409271,20.66875839,0.00000000)
+         << Projection #87 >> current_angle=13.20000000 degrees (rotation around Z axis = 256.80000874)
+                             Source direction = (-0.97357893,-0.22835086,0.00000000) , position = (70.43712616,21.99730492,0.00000000)
+         << Projection #88 >> current_angle=14.40000000 degrees (rotation around Z axis = 255.59999914)
+                             Source direction = (-0.96858317,-0.24868989,0.00000000) , position = (70.11240387,23.31934166,0.00000000)
+         << Projection #89 >> current_angle=15.60000000 degrees (rotation around Z axis = 254.39998955)
+                             Source direction = (-0.96316254,-0.26891983,0.00000000) , position = (69.76006317,24.63428688,0.00000000)
+         << Projection #90 >> current_angle=16.80000000 degrees (rotation around Z axis = 253.19999361)
+                             Source direction = (-0.95731950,-0.28903180,0.00000000) , position = (69.38026428,25.94156647,0.00000000)
+         << Projection #91 >> current_angle=18.00000000 degrees (rotation around Z axis = 252.00001134)
+                             Source direction = (-0.95105654,-0.30901700,0.00000000) , position = (68.97317505,27.24060440,0.00000000)
+         << Projection #92 >> current_angle=19.20000000 degrees (rotation around Z axis = 250.80000174)
+                             Source direction = (-0.94437635,-0.32886663,0.00000000) , position = (68.53896332,28.53083038,0.00000000)
+         << Projection #93 >> current_angle=20.40000000 degrees (rotation around Z axis = 249.60000581)
+                             Source direction = (-0.93728197,-0.34857205,0.00000000) , position = (68.07782745,29.81168175,0.00000000)
+         << Projection #94 >> current_angle=21.60000000 degrees (rotation around Z axis = 248.39999621)
+                             Source direction = (-0.92977649,-0.36812454,0.00000000) , position = (67.58997345,31.08259583,0.00000000)
+         << Projection #95 >> current_angle=22.80000000 degrees (rotation around Z axis = 247.20000028)
+                             Source direction = (-0.92186314,-0.38751557,0.00000000) , position = (67.07560730,32.34301376,0.00000000)
+         << Projection #96 >> current_angle=24.00000000 degrees (rotation around Z axis = 246.00000434)
+                             Source direction = (-0.91354549,-0.40673661,0.00000000) , position = (66.53495789,33.59238052,0.00000000)
+         << Projection #97 >> current_angle=25.20000000 degrees (rotation around Z axis = 244.79999475)
+                             Source direction = (-0.90482706,-0.42577928,0.00000000) , position = (65.96826172,34.83015442,0.00000000)
+         << Projection #98 >> current_angle=26.40000000 degrees (rotation around Z axis = 243.59999881)
+                             Source direction = (-0.89571178,-0.44463518,0.00000000) , position = (65.37576294,36.05578613,0.00000000)
+         << Projection #99 >> current_angle=27.60000000 degrees (rotation around Z axis = 242.40000287)
+                             Source direction = (-0.88620359,-0.46329600,0.00000000) , position = (64.75773621,37.26874161,0.00000000)
+         << Projection #100 >> current_angle=28.80000000 degrees (rotation around Z axis = 241.20000694)
+                             Source direction = (-0.87630671,-0.48175365,0.00000000) , position = (64.11443329,38.46848679,0.00000000)
+         << Projection #101 >> current_angle=30.00000000 degrees (rotation around Z axis = 239.99999734)
+                             Source direction = (-0.86602539,-0.50000000,0.00000000) , position = (63.44615173,39.65449905,0.00000000)
+         << Projection #102 >> current_angle=31.20000000 degrees (rotation around Z axis = 238.80000141)
+                             Source direction = (-0.85536426,-0.51802701,0.00000000) , position = (62.75317764,40.82625580,0.00000000)
+         << Projection #103 >> current_angle=32.40000000 degrees (rotation around Z axis = 237.60000547)
+                             Source direction = (-0.84432793,-0.53582680,0.00000000) , position = (62.03581619,41.98324203,0.00000000)
+         << Projection #104 >> current_angle=33.60000000 degrees (rotation around Z axis = 236.39999588)
+                             Source direction = (-0.83292127,-0.55339158,0.00000000) , position = (61.29438019,43.12495041,0.00000000)
+         << Projection #105 >> current_angle=34.80000000 degrees (rotation around Z axis = 235.19999994)
+                             Source direction = (-0.82114923,-0.57071358,0.00000000) , position = (60.52919769,44.25088120,0.00000000)
+         << Projection #106 >> current_angle=36.00000000 degrees (rotation around Z axis = 234.00000401)
+                             Source direction = (-0.80901700,-0.58778524,0.00000000) , position = (59.74060440,45.36054230,0.00000000)
+         << Projection #107 >> current_angle=37.20000000 degrees (rotation around Z axis = 232.79999441)
+                             Source direction = (-0.79652989,-0.60459912,0.00000000) , position = (58.92894363,46.45344162,0.00000000)
+         << Projection #108 >> current_angle=38.40000000 degrees (rotation around Z axis = 231.59999848)
+                             Source direction = (-0.78369343,-0.62114781,0.00000000) , position = (58.09457397,47.52910614,0.00000000)
+         << Projection #109 >> current_angle=39.60000000 degrees (rotation around Z axis = 230.40000254)
+                             Source direction = (-0.77051324,-0.63742399,0.00000000) , position = (57.23786163,48.58705902,0.00000000)
+         << Projection #110 >> current_angle=40.80000000 degrees (rotation around Z axis = 229.20000661)
+                             Source direction = (-0.75699508,-0.65342057,0.00000000) , position = (56.35918045,49.62683868,0.00000000)
+         << Projection #111 >> current_angle=42.00000000 degrees (rotation around Z axis = 227.99999701)
+                             Source direction = (-0.74314481,-0.66913062,0.00000000) , position = (55.45891190,50.64798737,0.00000000)
+         << Projection #112 >> current_angle=43.20000000 degrees (rotation around Z axis = 226.80000107)
+                             Source direction = (-0.72896862,-0.68454713,0.00000000) , position = (54.53746033,51.65006256,0.00000000)
+         << Projection #113 >> current_angle=44.40000000 degrees (rotation around Z axis = 225.59999148)
+                             Source direction = (-0.71447265,-0.69966334,0.00000000) , position = (53.59522247,52.63261795,0.00000000)
+         << Projection #114 >> current_angle=45.60000000 degrees (rotation around Z axis = 224.40000920)
+                             Source direction = (-0.69966334,-0.71447265,0.00000000) , position = (52.63261795,53.59522247,0.00000000)
+         << Projection #115 >> current_angle=46.80000000 degrees (rotation around Z axis = 223.19999961)
+                             Source direction = (-0.68454713,-0.72896862,0.00000000) , position = (51.65006256,54.53746033,0.00000000)
+         << Projection #116 >> current_angle=48.00000000 degrees (rotation around Z axis = 222.00000367)
+                             Source direction = (-0.66913062,-0.74314481,0.00000000) , position = (50.64799118,55.45891190,0.00000000)
+         << Projection #117 >> current_angle=49.20000000 degrees (rotation around Z axis = 220.80000774)
+                             Source direction = (-0.65342063,-0.75699502,0.00000000) , position = (49.62683868,56.35917664,0.00000000)
+         << Projection #118 >> current_angle=50.40000000 degrees (rotation around Z axis = 219.59999814)
+                             Source direction = (-0.63742399,-0.77051324,0.00000000) , position = (48.58705902,57.23786163,0.00000000)
+         << Projection #119 >> current_angle=51.60000000 degrees (rotation around Z axis = 218.40000221)
+                             Source direction = (-0.62114781,-0.78369343,0.00000000) , position = (47.52910614,58.09457397,0.00000000)
+         << Projection #120 >> current_angle=52.80000000 degrees (rotation around Z axis = 217.20000627)
+                             Source direction = (-0.60459912,-0.79652989,0.00000000) , position = (46.45344162,58.92894363,0.00000000)
+         << Projection #121 >> current_angle=54.00000000 degrees (rotation around Z axis = 215.99999668)
+                             Source direction = (-0.58778524,-0.80901700,0.00000000) , position = (45.36054230,59.74060440,0.00000000)
+         << Projection #122 >> current_angle=55.20000000 degrees (rotation around Z axis = 214.80000074)
+                             Source direction = (-0.57071358,-0.82114923,0.00000000) , position = (44.25088120,60.52919769,0.00000000)
+         << Projection #123 >> current_angle=56.40000000 degrees (rotation around Z axis = 213.60000481)
+                             Source direction = (-0.55339158,-0.83292127,0.00000000) , position = (43.12495041,61.29438019,0.00000000)
+         << Projection #124 >> current_angle=57.60000000 degrees (rotation around Z axis = 212.39999521)
+                             Source direction = (-0.53582680,-0.84432793,0.00000000) , position = (41.98324203,62.03581238,0.00000000)
+         << Projection #125 >> current_angle=58.80000000 degrees (rotation around Z axis = 211.19999927)
+                             Source direction = (-0.51802701,-0.85536426,0.00000000) , position = (40.82625580,62.75317764,0.00000000)
+         << Projection #126 >> current_angle=60.00000000 degrees (rotation around Z axis = 210.00000334)
+                             Source direction = (-0.50000000,-0.86602539,0.00000000) , position = (39.65449905,63.44615173,0.00000000)
+         << Projection #127 >> current_angle=61.20000000 degrees (rotation around Z axis = 208.79999374)
+                             Source direction = (-0.48175371,-0.87630665,0.00000000) , position = (38.46849060,64.11443329,0.00000000)
+         << Projection #128 >> current_angle=62.40000000 degrees (rotation around Z axis = 207.59999781)
+                             Source direction = (-0.46329606,-0.88620359,0.00000000) , position = (37.26874161,64.75772858,0.00000000)
+         << Projection #129 >> current_angle=63.60000000 degrees (rotation around Z axis = 206.40000187)
+                             Source direction = (-0.44463518,-0.89571178,0.00000000) , position = (36.05578613,65.37576294,0.00000000)
+         << Projection #130 >> current_angle=64.80000000 degrees (rotation around Z axis = 205.20000594)
+                             Source direction = (-0.42577934,-0.90482706,0.00000000) , position = (34.83015442,65.96825409,0.00000000)
+         << Projection #131 >> current_angle=66.00000000 degrees (rotation around Z axis = 204.00000317)
+                             Source direction = (-0.40673667,-0.91354543,0.00000000) , position = (33.59238052,66.53495026,0.00000000)
+         << Projection #132 >> current_angle=67.20000000 degrees (rotation around Z axis = 202.80000041)
+                             Source direction = (-0.38751557,-0.92186314,0.00000000) , position = (32.34301376,67.07560730,0.00000000)
+         << Projection #133 >> current_angle=68.40000000 degrees (rotation around Z axis = 201.59999764)
+                             Source direction = (-0.36812454,-0.92977649,0.00000000) , position = (31.08259583,67.58997345,0.00000000)
+         << Projection #134 >> current_angle=69.60000000 degrees (rotation around Z axis = 200.40000171)
+                             Source direction = (-0.34857208,-0.93728197,0.00000000) , position = (29.81168365,68.07782745,0.00000000)
+         << Projection #135 >> current_angle=70.80000000 degrees (rotation around Z axis = 199.19999894)
+                             Source direction = (-0.32886663,-0.94437635,0.00000000) , position = (28.53083229,68.53896332,0.00000000)
+         << Projection #136 >> current_angle=72.00000000 degrees (rotation around Z axis = 198.00000301)
+                             Source direction = (-0.30901700,-0.95105654,0.00000000) , position = (27.24060440,68.97317505,0.00000000)
+         << Projection #137 >> current_angle=73.20000000 degrees (rotation around Z axis = 196.80000024)
+                             Source direction = (-0.28903180,-0.95731950,0.00000000) , position = (25.94156647,69.38026428,0.00000000)
+         << Projection #138 >> current_angle=74.40000000 degrees (rotation around Z axis = 195.60000430)
+                             Source direction = (-0.26891986,-0.96316254,0.00000000) , position = (24.63428879,69.76006317,0.00000000)
+         << Projection #139 >> current_angle=75.60000000 degrees (rotation around Z axis = 194.40000154)
+                             Source direction = (-0.24868992,-0.96858317,0.00000000) , position = (23.31934357,70.11240387,0.00000000)
+         << Projection #140 >> current_angle=76.80000000 degrees (rotation around Z axis = 193.19999877)
+                             Source direction = (-0.22835088,-0.97357893,0.00000000) , position = (21.99730682,70.43712616,0.00000000)
+         << Projection #141 >> current_angle=78.00000000 degrees (rotation around Z axis = 192.00000284)
+                             Source direction = (-0.20791170,-0.97814763,0.00000000) , position = (20.66876030,70.73409271,0.00000000)
+         << Projection #142 >> current_angle=79.20000000 degrees (rotation around Z axis = 190.80000007)
+                             Source direction = (-0.18738131,-0.98228723,0.00000000) , position = (19.33428574,71.00317383,0.00000000)
+         << Projection #143 >> current_angle=80.40000000 degrees (rotation around Z axis = 189.60000414)
+                             Source direction = (-0.16676876,-0.98599601,0.00000000) , position = (17.99446869,71.24423981,0.00000000)
+         << Projection #144 >> current_angle=81.60000000 degrees (rotation around Z axis = 188.40000137)
+                             Source direction = (-0.14608303,-0.98927236,0.00000000) , position = (16.64989662,71.45719910,0.00000000)
+         << Projection #145 >> current_angle=82.80000000 degrees (rotation around Z axis = 187.19999861)
+                             Source direction = (-0.12533322,-0.99211472,0.00000000) , position = (15.30115986,71.64195251,0.00000000)
+         << Projection #146 >> current_angle=84.00000000 degrees (rotation around Z axis = 186.00000267)
+                             Source direction = (-0.10452846,-0.99452192,0.00000000) , position = (13.94884968,71.79842377,0.00000000)
+         << Projection #147 >> current_angle=85.20000000 degrees (rotation around Z axis = 184.79999991)
+                             Source direction = (-0.08367785,-0.99649286,0.00000000) , position = (12.59356022,71.92653656,0.00000000)
+         << Projection #148 >> current_angle=86.40000000 degrees (rotation around Z axis = 183.59999714)
+                             Source direction = (-0.06279052,-0.99802673,0.00000000) , position = (11.23588371,72.02623749,0.00000000)
+         << Projection #149 >> current_angle=87.60000000 degrees (rotation around Z axis = 182.40000121)
+                             Source direction = (-0.04187565,-0.99912286,0.00000000) , position = (9.87641716,72.09748077,0.00000000)
+         << Projection #150 >> current_angle=88.80000000 degrees (rotation around Z axis = 181.19999844)
+                             Source direction = (-0.02094242,-0.99978065,0.00000000) , position = (8.51575756,72.14024353,0.00000000)
+         << Projection #151 >> current_angle=90.00000000 degrees (rotation around Z axis = 180.00000250)
+                             Source direction = (0.00000000,-1.00000000,0.00000000) , position = (7.15450001,72.15449524,0.00000000)
+         << Projection #152 >> current_angle=91.20000000 degrees (rotation around Z axis = 178.79999974)
+                             Source direction = (0.02094242,-0.99978065,0.00000000) , position = (5.79324293,72.14024353,0.00000000)
+         << Projection #153 >> current_angle=92.40000000 degrees (rotation around Z axis = 177.59999697)
+                             Source direction = (0.04187566,-0.99912286,0.00000000) , position = (4.43258238,72.09748077,0.00000000)
+         << Projection #154 >> current_angle=93.60000000 degrees (rotation around Z axis = 176.40000104)
+                             Source direction = (0.06279052,-0.99802673,0.00000000) , position = (3.07311630,72.02623749,0.00000000)
+         << Projection #155 >> current_angle=94.80000000 degrees (rotation around Z axis = 175.19999827)
+                             Source direction = (0.08367784,-0.99649286,0.00000000) , position = (1.71544015,71.92653656,0.00000000)
+         << Projection #156 >> current_angle=96.00000000 degrees (rotation around Z axis = 174.00000234)
+                             Source direction = (0.10452846,-0.99452192,0.00000000) , position = (0.36014989,71.79842377,0.00000000)
+         << Projection #157 >> current_angle=97.20000000 degrees (rotation around Z axis = 172.79999957)
+                             Source direction = (0.12533322,-0.99211472,0.00000000) , position = (-0.99216020,71.64195251,0.00000000)
+         << Projection #158 >> current_angle=98.40000000 degrees (rotation around Z axis = 171.59999681)
+                             Source direction = (0.14608303,-0.98927236,0.00000000) , position = (-2.34089684,71.45719910,0.00000000)
+         << Projection #159 >> current_angle=99.60000000 degrees (rotation around Z axis = 170.40000087)
+                             Source direction = (0.16676876,-0.98599601,0.00000000) , position = (-3.68546844,71.24423981,0.00000000)
+         << Projection #160 >> current_angle=100.80000000 degrees (rotation around Z axis = 169.19999811)
+                             Source direction = (0.18738130,-0.98228723,0.00000000) , position = (-5.02528524,71.00317383,0.00000000)
+         << Projection #161 >> current_angle=102.00000000 degrees (rotation around Z axis = 168.00000217)
+                             Source direction = (0.20791169,-0.97814763,0.00000000) , position = (-6.35975981,70.73409271,0.00000000)
+         << Projection #162 >> current_angle=103.20000000 degrees (rotation around Z axis = 166.79999941)
+                             Source direction = (0.22835086,-0.97357893,0.00000000) , position = (-7.68830633,70.43712616,0.00000000)
+         << Projection #163 >> current_angle=104.40000000 degrees (rotation around Z axis = 165.60000347)
+                             Source direction = (0.24868989,-0.96858317,0.00000000) , position = (-9.01034260,70.11240387,0.00000000)
+         << Projection #164 >> current_angle=105.60000000 degrees (rotation around Z axis = 164.39999387)
+                             Source direction = (0.26891986,-0.96316254,0.00000000) , position = (-10.32528877,69.76006317,0.00000000)
+         << Projection #165 >> current_angle=106.80000000 degrees (rotation around Z axis = 163.19999794)
+                             Source direction = (0.28903180,-0.95731950,0.00000000) , position = (-11.63256645,69.38026428,0.00000000)
+         << Projection #166 >> current_angle=108.00000000 degrees (rotation around Z axis = 162.00000200)
+                             Source direction = (0.30901700,-0.95105654,0.00000000) , position = (-12.93160439,68.97317505,0.00000000)
+         << Projection #167 >> current_angle=109.20000000 degrees (rotation around Z axis = 160.79999924)
+                             Source direction = (0.32886663,-0.94437635,0.00000000) , position = (-14.22183228,68.53896332,0.00000000)
+         << Projection #168 >> current_angle=110.40000000 degrees (rotation around Z axis = 159.59999647)
+                             Source direction = (0.34857205,-0.93728197,0.00000000) , position = (-15.50268269,68.07782745,0.00000000)
+         << Projection #169 >> current_angle=111.60000000 degrees (rotation around Z axis = 158.40000054)
+                             Source direction = (0.36812454,-0.92977649,0.00000000) , position = (-16.77359581,67.58997345,0.00000000)
+         << Projection #170 >> current_angle=112.80000000 degrees (rotation around Z axis = 157.19999777)
+                             Source direction = (0.38751557,-0.92186314,0.00000000) , position = (-18.03401375,67.07560730,0.00000000)
+         << Projection #171 >> current_angle=114.00000000 degrees (rotation around Z axis = 155.99999501)
+                             Source direction = (0.40673667,-0.91354543,0.00000000) , position = (-19.28338242,66.53495026,0.00000000)
+         << Projection #172 >> current_angle=115.20000000 degrees (rotation around Z axis = 154.79999907)
+                             Source direction = (0.42577934,-0.90482706,0.00000000) , position = (-20.52115440,65.96825409,0.00000000)
+         << Projection #173 >> current_angle=116.40000000 degrees (rotation around Z axis = 153.60000314)
+                             Source direction = (0.44463518,-0.89571178,0.00000000) , position = (-21.74678612,65.37576294,0.00000000)
+         << Projection #174 >> current_angle=117.60000000 degrees (rotation around Z axis = 152.40000037)
+                             Source direction = (0.46329606,-0.88620359,0.00000000) , position = (-22.95974159,64.75772858,0.00000000)
+         << Projection #175 >> current_angle=118.80000000 degrees (rotation around Z axis = 151.19999760)
+                             Source direction = (0.48175365,-0.87630671,0.00000000) , position = (-24.15948868,64.11443329,0.00000000)
+         << Projection #176 >> current_angle=120.00000000 degrees (rotation around Z axis = 150.00000167)
+                             Source direction = (0.50000000,-0.86602539,0.00000000) , position = (-25.34549904,63.44615173,0.00000000)
+         << Projection #177 >> current_angle=121.20000000 degrees (rotation around Z axis = 148.79999890)
+                             Source direction = (0.51802701,-0.85536426,0.00000000) , position = (-26.51725578,62.75317764,0.00000000)
+         << Projection #178 >> current_angle=122.40000000 degrees (rotation around Z axis = 147.59999614)
+                             Source direction = (0.53582680,-0.84432793,0.00000000) , position = (-27.67424202,62.03581238,0.00000000)
+         << Projection #179 >> current_angle=123.60000000 degrees (rotation around Z axis = 146.40000020)
+                             Source direction = (0.55339158,-0.83292127,0.00000000) , position = (-28.81595039,61.29438019,0.00000000)
+         << Projection #180 >> current_angle=124.80000000 degrees (rotation around Z axis = 145.20000085)
+                             Source direction = (0.57071358,-0.82114923,0.00000000) , position = (-29.94188118,60.52919769,0.00000000)
+         << Projection #181 >> current_angle=126.00000000 degrees (rotation around Z axis = 144.00000150)
+                             Source direction = (0.58778524,-0.80901700,0.00000000) , position = (-31.05154228,59.74060440,0.00000000)
+         << Projection #182 >> current_angle=127.20000000 degrees (rotation around Z axis = 142.79999532)
+                             Source direction = (0.60459912,-0.79652989,0.00000000) , position = (-32.14444351,58.92894363,0.00000000)
+         << Projection #183 >> current_angle=128.40000000 degrees (rotation around Z axis = 141.60000280)
+                             Source direction = (0.62114775,-0.78369349,0.00000000) , position = (-33.22010422,58.09457397,0.00000000)
+         << Projection #184 >> current_angle=129.60000000 degrees (rotation around Z axis = 140.40000004)
+                             Source direction = (0.63742399,-0.77051324,0.00000000) , position = (-34.27806091,57.23786163,0.00000000)
+         << Projection #185 >> current_angle=130.80000000 degrees (rotation around Z axis = 139.19999386)
+                             Source direction = (0.65342063,-0.75699502,0.00000000) , position = (-35.31784058,56.35917664,0.00000000)
+         << Projection #186 >> current_angle=132.00000000 degrees (rotation around Z axis = 137.99999792)
+                             Source direction = (0.66913062,-0.74314481,0.00000000) , position = (-36.33898926,55.45891190,0.00000000)
+         << Projection #187 >> current_angle=133.20000000 degrees (rotation around Z axis = 136.79999857)
+                             Source direction = (0.68454707,-0.72896862,0.00000000) , position = (-37.34106064,54.53746033,0.00000000)
+         << Projection #188 >> current_angle=134.40000000 degrees (rotation around Z axis = 135.59999922)
+                             Source direction = (0.69966334,-0.71447271,0.00000000) , position = (-38.32361603,53.59522247,0.00000000)
+         << Projection #189 >> current_angle=135.60000000 degrees (rotation around Z axis = 134.40000328)
+                             Source direction = (0.71447265,-0.69966334,0.00000000) , position = (-39.28622437,52.63261795,0.00000000)
+         << Projection #190 >> current_angle=136.80000000 degrees (rotation around Z axis = 133.20000052)
+                             Source direction = (0.72896862,-0.68454713,0.00000000) , position = (-40.22846222,51.65006256,0.00000000)
+         << Projection #191 >> current_angle=138.00000000 degrees (rotation around Z axis = 132.00000117)
+                             Source direction = (0.74314481,-0.66913062,0.00000000) , position = (-41.14991379,50.64798737,0.00000000)
+         << Projection #192 >> current_angle=139.20000000 degrees (rotation around Z axis = 130.79999840)
+                             Source direction = (0.75699502,-0.65342063,0.00000000) , position = (-42.05017853,49.62683868,0.00000000)
+         << Projection #193 >> current_angle=140.40000000 degrees (rotation around Z axis = 129.59999905)
+                             Source direction = (0.77051324,-0.63742399,0.00000000) , position = (-42.92885971,48.58705902,0.00000000)
+         << Projection #194 >> current_angle=141.60000000 degrees (rotation around Z axis = 128.40000312)
+                             Source direction = (0.78369343,-0.62114781,0.00000000) , position = (-43.78557587,47.52910614,0.00000000)
+         << Projection #195 >> current_angle=142.80000000 degrees (rotation around Z axis = 127.19999694)
+                             Source direction = (0.79652989,-0.60459912,0.00000000) , position = (-44.61994553,46.45344162,0.00000000)
+         << Projection #196 >> current_angle=144.00000000 degrees (rotation around Z axis = 125.99999759)
+                             Source direction = (0.80901700,-0.58778524,0.00000000) , position = (-45.43160629,45.36054230,0.00000000)
+         << Projection #197 >> current_angle=145.20000000 degrees (rotation around Z axis = 124.79999824)
+                             Source direction = (0.82114923,-0.57071358,0.00000000) , position = (-46.22019958,44.25088120,0.00000000)
+         << Projection #198 >> current_angle=146.40000000 degrees (rotation around Z axis = 123.59999889)
+                             Source direction = (0.83292127,-0.55339158,0.00000000) , position = (-46.98538208,43.12495041,0.00000000)
+         << Projection #199 >> current_angle=147.60000000 degrees (rotation around Z axis = 122.39999954)
+                             Source direction = (0.84432793,-0.53582680,0.00000000) , position = (-47.72681427,41.98324203,0.00000000)
+         << Projection #200 >> current_angle=148.80000000 degrees (rotation around Z axis = 121.20000019)
+                             Source direction = (0.85536426,-0.51802701,0.00000000) , position = (-48.44417572,40.82625580,0.00000000)
+         << Projection #201 >> current_angle=150.00000000 degrees (rotation around Z axis = 120.00000083)
+                             Source direction = (0.86602539,-0.50000000,0.00000000) , position = (-49.13714981,39.65449905,0.00000000)
+         << Projection #202 >> current_angle=151.20000000 degrees (rotation around Z axis = 118.79999465)
+                             Source direction = (0.87630671,-0.48175365,0.00000000) , position = (-49.80543518,38.46848679,0.00000000)
+         << Projection #203 >> current_angle=152.40000000 degrees (rotation around Z axis = 117.59999872)
+                             Source direction = (0.88620359,-0.46329603,0.00000000) , position = (-50.44873428,37.26874161,0.00000000)
+         << Projection #204 >> current_angle=153.60000000 degrees (rotation around Z axis = 116.39999766)
+                             Source direction = (0.89571178,-0.44463518,0.00000000) , position = (-51.06676483,36.05578613,0.00000000)
+         << Projection #205 >> current_angle=154.80000000 degrees (rotation around Z axis = 115.20000002)
+                             Source direction = (0.90482706,-0.42577931,0.00000000) , position = (-51.65925980,34.83015442,0.00000000)
+         << Projection #206 >> current_angle=156.00000000 degrees (rotation around Z axis = 113.99999555)
+                             Source direction = (0.91354549,-0.40673664,0.00000000) , position = (-52.22595596,33.59238052,0.00000000)
+         << Projection #207 >> current_angle=157.20000000 degrees (rotation around Z axis = 112.80000132)
+                             Source direction = (0.92186314,-0.38751560,0.00000000) , position = (-52.76660538,32.34301376,0.00000000)
+         << Projection #208 >> current_angle=158.40000000 degrees (rotation around Z axis = 111.59999855)
+                             Source direction = (0.92977649,-0.36812457,0.00000000) , position = (-53.28097153,31.08259583,0.00000000)
+         << Projection #209 >> current_angle=159.60000000 degrees (rotation around Z axis = 110.39999408)
+                             Source direction = (0.93728197,-0.34857205,0.00000000) , position = (-53.76882935,29.81168175,0.00000000)
+         << Projection #210 >> current_angle=160.80000000 degrees (rotation around Z axis = 109.20000327)
+                             Source direction = (0.94437635,-0.32886663,0.00000000) , position = (-54.22996521,28.53083038,0.00000000)
+         << Projection #211 >> current_angle=162.00000000 degrees (rotation around Z axis = 107.99999538)
+                             Source direction = (0.95105654,-0.30901700,0.00000000) , position = (-54.66417313,27.24060440,0.00000000)
+         << Projection #212 >> current_angle=163.20000000 degrees (rotation around Z axis = 106.79999944)
+                             Source direction = (0.95731950,-0.28903180,0.00000000) , position = (-55.07126617,25.94156647,0.00000000)
+         << Projection #213 >> current_angle=164.40000000 degrees (rotation around Z axis = 105.60000522)
+                             Source direction = (0.96316254,-0.26891983,0.00000000) , position = (-55.45106506,24.63428688,0.00000000)
+         << Projection #214 >> current_angle=165.60000000 degrees (rotation around Z axis = 104.39999903)
+                             Source direction = (0.96858317,-0.24868989,0.00000000) , position = (-55.80340576,23.31934166,0.00000000)
+         << Projection #215 >> current_angle=166.80000000 degrees (rotation around Z axis = 103.19999285)
+                             Source direction = (0.97357893,-0.22835086,0.00000000) , position = (-56.12812805,21.99730492,0.00000000)
+         << Projection #216 >> current_angle=168.00000000 degrees (rotation around Z axis = 101.99999265)
+                             Source direction = (0.97814763,-0.20791169,0.00000000) , position = (-56.42509460,20.66875839,0.00000000)
+         << Projection #217 >> current_angle=169.20000000 degrees (rotation around Z axis = 100.80000696)
+                             Source direction = (0.98228723,-0.18738131,0.00000000) , position = (-56.69417191,19.33428383,0.00000000)
+         << Projection #218 >> current_angle=170.40000000 degrees (rotation around Z axis = 99.59998968)
+                             Source direction = (0.98599607,-0.16676873,0.00000000) , position = (-56.93524170,17.99446678,0.00000000)
+         << Projection #219 >> current_angle=171.60000000 degrees (rotation around Z axis = 98.39999118)
+                             Source direction = (0.98927236,-0.14608303,0.00000000) , position = (-57.14820099,16.64989662,0.00000000)
+         << Projection #220 >> current_angle=172.80000000 degrees (rotation around Z axis = 97.19999013)
+                             Source direction = (0.99211472,-0.12533322,0.00000000) , position = (-57.33295441,15.30115891,0.00000000)
+         << Projection #221 >> current_angle=174.00000000 degrees (rotation around Z axis = 95.99998864)
+                             Source direction = (0.99452192,-0.10452846,0.00000000) , position = (-57.48942184,13.94884872,0.00000000)
+         << Projection #222 >> current_angle=175.20000000 degrees (rotation around Z axis = 94.79999783)
+                             Source direction = (0.99649286,-0.08367785,0.00000000) , position = (-57.61753464,12.59355927,0.00000000)
+         << Projection #223 >> current_angle=176.40000000 degrees (rotation around Z axis = 93.59999976)
+                             Source direction = (0.99802673,-0.06279052,0.00000000) , position = (-57.71723557,11.23588276,0.00000000)
+         << Projection #224 >> current_angle=177.60000000 degrees (rotation around Z axis = 92.39996178)
+                             Source direction = (0.99912286,-0.04187565,0.00000000) , position = (-57.78848267,9.87641621,0.00000000)
+         << Projection #225 >> current_angle=178.80000000 degrees (rotation around Z axis = 91.19991504)
+                             Source direction = (0.99978065,-0.02094242,0.00000000) , position = (-57.83124542,8.51575661,0.00000000)
+         << Projection #226 >> current_angle=180.00000000 degrees (rotation around Z axis = 90.00000000)
+                             Source direction = (1.00000000,0.00000000,0.00000000) , position = (-57.84550095,7.15449905,0.00000000)
+         << Projection #227 >> current_angle=181.20000000 degrees (rotation around Z axis = 88.80008496)
+                             Source direction = (0.99978065,0.02094242,0.00000000) , position = (-57.83124542,5.79324198,0.00000000)
+         << Projection #228 >> current_angle=182.40000000 degrees (rotation around Z axis = 87.60003822)
+                             Source direction = (0.99912286,0.04187565,0.00000000) , position = (-57.78848267,4.43258142,0.00000000)
+         << Projection #229 >> current_angle=183.60000000 degrees (rotation around Z axis = 86.40000024)
+                             Source direction = (0.99802673,0.06279052,0.00000000) , position = (-57.71723557,3.07311535,0.00000000)
+         << Projection #230 >> current_angle=184.80000000 degrees (rotation around Z axis = 85.20000217)
+                             Source direction = (0.99649286,0.08367784,0.00000000) , position = (-57.61753464,1.71543920,0.00000000)
+         << Projection #231 >> current_angle=186.00000000 degrees (rotation around Z axis = 84.00001136)
+                             Source direction = (0.99452192,0.10452846,0.00000000) , position = (-57.48942184,0.36014894,0.00000000)
+         << Projection #232 >> current_angle=187.20000000 degrees (rotation around Z axis = 82.80000987)
+                             Source direction = (0.99211472,0.12533322,0.00000000) , position = (-57.33295441,-0.99216115,0.00000000)
+         << Projection #233 >> current_angle=188.40000000 degrees (rotation around Z axis = 81.60000882)
+                             Source direction = (0.98927236,0.14608303,0.00000000) , position = (-57.14820099,-2.34089780,0.00000000)
+         << Projection #234 >> current_angle=189.60000000 degrees (rotation around Z axis = 80.40001032)
+                             Source direction = (0.98599601,0.16676874,0.00000000) , position = (-56.93524170,-3.68546939,0.00000000)
+         << Projection #235 >> current_angle=190.80000000 degrees (rotation around Z axis = 79.19999304)
+                             Source direction = (0.98228723,0.18738131,0.00000000) , position = (-56.69417191,-5.02528620,0.00000000)
+         << Projection #236 >> current_angle=192.00000000 degrees (rotation around Z axis = 78.00000735)
+                             Source direction = (0.97814763,0.20791169,0.00000000) , position = (-56.42509460,-6.35976076,0.00000000)
+         << Projection #237 >> current_angle=193.20000000 degrees (rotation around Z axis = 76.80000715)
+                             Source direction = (0.97357893,0.22835086,0.00000000) , position = (-56.12812805,-7.68830729,0.00000000)
+         << Projection #238 >> current_angle=194.40000000 degrees (rotation around Z axis = 75.60000097)
+                             Source direction = (0.96858317,0.24868989,0.00000000) , position = (-55.80340576,-9.01034355,0.00000000)
+         << Projection #239 >> current_angle=195.60000000 degrees (rotation around Z axis = 74.39999478)
+                             Source direction = (0.96316254,0.26891986,0.00000000) , position = (-55.45106506,-10.32528973,0.00000000)
+         << Projection #240 >> current_angle=196.80000000 degrees (rotation around Z axis = 73.20000056)
+                             Source direction = (0.95731950,0.28903180,0.00000000) , position = (-55.07126617,-11.63256741,0.00000000)
+         << Projection #241 >> current_angle=198.00000000 degrees (rotation around Z axis = 72.00000462)
+                             Source direction = (0.95105654,0.30901700,0.00000000) , position = (-54.66417313,-12.93160534,0.00000000)
+         << Projection #242 >> current_angle=199.20000000 degrees (rotation around Z axis = 70.79999673)
+                             Source direction = (0.94437635,0.32886663,0.00000000) , position = (-54.22996521,-14.22183323,0.00000000)
+         << Projection #243 >> current_angle=200.40000000 degrees (rotation around Z axis = 69.60000592)
+                             Source direction = (0.93728197,0.34857205,0.00000000) , position = (-53.76882935,-15.50268364,0.00000000)
+         << Projection #244 >> current_angle=201.60000000 degrees (rotation around Z axis = 68.40000145)
+                             Source direction = (0.92977649,0.36812457,0.00000000) , position = (-53.28097153,-16.77359772,0.00000000)
+         << Projection #245 >> current_angle=202.80000000 degrees (rotation around Z axis = 67.20000722)
+                             Source direction = (0.92186314,0.38751557,0.00000000) , position = (-52.76660538,-18.03401375,0.00000000)
+         << Projection #246 >> current_angle=204.00000000 degrees (rotation around Z axis = 66.00000445)
+                             Source direction = (0.91354549,0.40673664,0.00000000) , position = (-52.22595596,-19.28338242,0.00000000)
+         << Projection #247 >> current_angle=205.20000000 degrees (rotation around Z axis = 64.79999998)
+                             Source direction = (0.90482706,0.42577928,0.00000000) , position = (-51.65925980,-20.52115440,0.00000000)
+         << Projection #248 >> current_angle=206.40000000 degrees (rotation around Z axis = 63.60000234)
+                             Source direction = (0.89571178,0.44463518,0.00000000) , position = (-51.06676483,-21.74678802,0.00000000)
+         << Projection #249 >> current_angle=207.60000000 degrees (rotation around Z axis = 62.40000128)
+                             Source direction = (0.88620359,0.46329603,0.00000000) , position = (-50.44873428,-22.95974350,0.00000000)
+         << Projection #250 >> current_angle=208.80000000 degrees (rotation around Z axis = 61.20000535)
+                             Source direction = (0.87630665,0.48175368,0.00000000) , position = (-49.80543518,-24.15949059,0.00000000)
+         << Projection #251 >> current_angle=210.00000000 degrees (rotation around Z axis = 59.99999917)
+                             Source direction = (0.86602539,0.50000000,0.00000000) , position = (-49.13714981,-25.34550095,0.00000000)
+         << Projection #252 >> current_angle=211.20000000 degrees (rotation around Z axis = 58.79999981)
+                             Source direction = (0.85536426,0.51802701,0.00000000) , position = (-48.44417572,-26.51725578,0.00000000)
+         << Projection #253 >> current_angle=212.40000000 degrees (rotation around Z axis = 57.60000046)
+                             Source direction = (0.84432793,0.53582680,0.00000000) , position = (-47.72681427,-27.67424202,0.00000000)
+         << Projection #254 >> current_angle=213.60000000 degrees (rotation around Z axis = 56.40000111)
+                             Source direction = (0.83292127,0.55339158,0.00000000) , position = (-46.98538208,-28.81595230,0.00000000)
+         << Projection #255 >> current_angle=214.80000000 degrees (rotation around Z axis = 55.20000176)
+                             Source direction = (0.82114923,0.57071358,0.00000000) , position = (-46.22019958,-29.94188309,0.00000000)
+         << Projection #256 >> current_angle=216.00000000 degrees (rotation around Z axis = 54.00000241)
+                             Source direction = (0.80901700,0.58778524,0.00000000) , position = (-45.43160629,-31.05154228,0.00000000)
+         << Projection #257 >> current_angle=217.20000000 degrees (rotation around Z axis = 52.80000306)
+                             Source direction = (0.79652989,0.60459912,0.00000000) , position = (-44.61994553,-32.14444351,0.00000000)
+         << Projection #258 >> current_angle=218.40000000 degrees (rotation around Z axis = 51.59999688)
+                             Source direction = (0.78369343,0.62114781,0.00000000) , position = (-43.78557587,-33.22010803,0.00000000)
+         << Projection #259 >> current_angle=219.60000000 degrees (rotation around Z axis = 50.40000095)
+                             Source direction = (0.77051324,0.63742399,0.00000000) , position = (-42.92885971,-34.27806091,0.00000000)
+         << Projection #260 >> current_angle=220.80000000 degrees (rotation around Z axis = 49.20000160)
+                             Source direction = (0.75699502,0.65342063,0.00000000) , position = (-42.05017853,-35.31784058,0.00000000)
+         << Projection #261 >> current_angle=222.00000000 degrees (rotation around Z axis = 47.99999883)
+                             Source direction = (0.74314481,0.66913062,0.00000000) , position = (-41.14991379,-36.33898926,0.00000000)
+         << Projection #262 >> current_angle=223.20000000 degrees (rotation around Z axis = 46.79999948)
+                             Source direction = (0.72896862,0.68454713,0.00000000) , position = (-40.22846222,-37.34106445,0.00000000)
+         << Projection #263 >> current_angle=224.40000000 degrees (rotation around Z axis = 45.59999672)
+                             Source direction = (0.71447265,0.69966334,0.00000000) , position = (-39.28622437,-38.32361984,0.00000000)
+         << Projection #264 >> current_angle=225.60000000 degrees (rotation around Z axis = 44.40000078)
+                             Source direction = (0.69966334,0.71447271,0.00000000) , position = (-38.32361603,-39.28622437,0.00000000)
+         << Projection #265 >> current_angle=226.80000000 degrees (rotation around Z axis = 43.20000143)
+                             Source direction = (0.68454707,0.72896862,0.00000000) , position = (-37.34106064,-40.22846222,0.00000000)
+         << Projection #266 >> current_angle=228.00000000 degrees (rotation around Z axis = 42.00000208)
+                             Source direction = (0.66913062,0.74314481,0.00000000) , position = (-36.33898926,-41.14991379,0.00000000)
+         << Projection #267 >> current_angle=229.20000000 degrees (rotation around Z axis = 40.80000614)
+                             Source direction = (0.65342063,0.75699502,0.00000000) , position = (-35.31784058,-42.05017853,0.00000000)
+         << Projection #268 >> current_angle=230.40000000 degrees (rotation around Z axis = 39.59999996)
+                             Source direction = (0.63742399,0.77051324,0.00000000) , position = (-34.27806091,-42.92886353,0.00000000)
+         << Projection #269 >> current_angle=231.60000000 degrees (rotation around Z axis = 38.39999720)
+                             Source direction = (0.62114775,0.78369349,0.00000000) , position = (-33.22010422,-43.78557587,0.00000000)
+         << Projection #270 >> current_angle=232.80000000 degrees (rotation around Z axis = 37.20000468)
+                             Source direction = (0.60459912,0.79652989,0.00000000) , position = (-32.14444351,-44.61994553,0.00000000)
+         << Projection #271 >> current_angle=234.00000000 degrees (rotation around Z axis = 35.99999850)
+                             Source direction = (0.58778524,0.80901700,0.00000000) , position = (-31.05154228,-45.43160629,0.00000000)
+         << Projection #272 >> current_angle=235.20000000 degrees (rotation around Z axis = 34.79999915)
+                             Source direction = (0.57071358,0.82114923,0.00000000) , position = (-29.94188118,-46.22019958,0.00000000)
+         << Projection #273 >> current_angle=236.40000000 degrees (rotation around Z axis = 33.59999980)
+                             Source direction = (0.55339158,0.83292127,0.00000000) , position = (-28.81595039,-46.98538208,0.00000000)
+         << Projection #274 >> current_angle=237.60000000 degrees (rotation around Z axis = 32.40000386)
+                             Source direction = (0.53582680,0.84432793,0.00000000) , position = (-27.67424202,-47.72681427,0.00000000)
+         << Projection #275 >> current_angle=238.80000000 degrees (rotation around Z axis = 31.20000110)
+                             Source direction = (0.51802701,0.85536426,0.00000000) , position = (-26.51725578,-48.44417953,0.00000000)
+         << Projection #276 >> current_angle=240.00000000 degrees (rotation around Z axis = 29.99999833)
+                             Source direction = (0.50000000,0.86602539,0.00000000) , position = (-25.34550095,-49.13715363,0.00000000)
+         << Projection #277 >> current_angle=241.20000000 degrees (rotation around Z axis = 28.80000240)
+                             Source direction = (0.48175365,0.87630671,0.00000000) , position = (-24.15948868,-49.80543518,0.00000000)
+         << Projection #278 >> current_angle=242.40000000 degrees (rotation around Z axis = 27.59999963)
+                             Source direction = (0.46329603,0.88620359,0.00000000) , position = (-22.95974159,-50.44873428,0.00000000)
+         << Projection #279 >> current_angle=243.60000000 degrees (rotation around Z axis = 26.39999686)
+                             Source direction = (0.44463518,0.89571178,0.00000000) , position = (-21.74678612,-51.06676483,0.00000000)
+         << Projection #280 >> current_angle=244.80000000 degrees (rotation around Z axis = 25.20000093)
+                             Source direction = (0.42577931,0.90482706,0.00000000) , position = (-20.52115440,-51.65925980,0.00000000)
+         << Projection #281 >> current_angle=246.00000000 degrees (rotation around Z axis = 23.99999816)
+                             Source direction = (0.40673664,0.91354549,0.00000000) , position = (-19.28338242,-52.22595596,0.00000000)
+         << Projection #282 >> current_angle=247.20000000 degrees (rotation around Z axis = 22.80000223)
+                             Source direction = (0.38751560,0.92186314,0.00000000) , position = (-18.03401375,-52.76660538,0.00000000)
+         << Projection #283 >> current_angle=248.40000000 degrees (rotation around Z axis = 21.59999946)
+                             Source direction = (0.36812457,0.92977649,0.00000000) , position = (-16.77359581,-53.28097153,0.00000000)
+         << Projection #284 >> current_angle=249.60000000 degrees (rotation around Z axis = 20.40000353)
+                             Source direction = (0.34857205,0.93728197,0.00000000) , position = (-15.50268269,-53.76882935,0.00000000)
+         << Projection #285 >> current_angle=250.80000000 degrees (rotation around Z axis = 19.20000076)
+                             Source direction = (0.32886663,0.94437635,0.00000000) , position = (-14.22183228,-54.22996521,0.00000000)
+         << Projection #286 >> current_angle=252.00000000 degrees (rotation around Z axis = 17.99999800)
+                             Source direction = (0.30901700,0.95105654,0.00000000) , position = (-12.93160439,-54.66417313,0.00000000)
+         << Projection #287 >> current_angle=253.20000000 degrees (rotation around Z axis = 16.80000206)
+                             Source direction = (0.28903180,0.95731950,0.00000000) , position = (-11.63256645,-55.07126999,0.00000000)
+         << Projection #288 >> current_angle=254.40000000 degrees (rotation around Z axis = 15.59999930)
+                             Source direction = (0.26891983,0.96316254,0.00000000) , position = (-10.32528877,-55.45106888,0.00000000)
+         << Projection #289 >> current_angle=255.60000000 degrees (rotation around Z axis = 14.39999653)
+                             Source direction = (0.24868989,0.96858317,0.00000000) , position = (-9.01034260,-55.80340576,0.00000000)
+         << Projection #290 >> current_angle=256.80000000 degrees (rotation around Z axis = 13.20000059)
+                             Source direction = (0.22835086,0.97357893,0.00000000) , position = (-7.68830633,-56.12812805,0.00000000)
+         << Projection #291 >> current_angle=258.00000000 degrees (rotation around Z axis = 11.99999783)
+                             Source direction = (0.20791169,0.97814763,0.00000000) , position = (-6.35975981,-56.42509460,0.00000000)
+         << Projection #292 >> current_angle=259.20000000 degrees (rotation around Z axis = 10.80000189)
+                             Source direction = (0.18738131,0.98228723,0.00000000) , position = (-5.02528524,-56.69417191,0.00000000)
+         << Projection #293 >> current_angle=260.40000000 degrees (rotation around Z axis = 9.59999913)
+                             Source direction = (0.16676876,0.98599601,0.00000000) , position = (-3.68546844,-56.93524170,0.00000000)
+         << Projection #294 >> current_angle=261.60000000 degrees (rotation around Z axis = 8.40000319)
+                             Source direction = (0.14608303,0.98927236,0.00000000) , position = (-2.34089684,-57.14820099,0.00000000)
+         << Projection #295 >> current_angle=262.80000000 degrees (rotation around Z axis = 7.20000043)
+                             Source direction = (0.12533322,0.99211472,0.00000000) , position = (-0.99216020,-57.33295822,0.00000000)
+         << Projection #296 >> current_angle=264.00000000 degrees (rotation around Z axis = 5.99999766)
+                             Source direction = (0.10452846,0.99452192,0.00000000) , position = (0.36014989,-57.48942566,0.00000000)
+         << Projection #297 >> current_angle=265.20000000 degrees (rotation around Z axis = 4.80000173)
+                             Source direction = (0.08367784,0.99649286,0.00000000) , position = (1.71544015,-57.61753845,0.00000000)
+         << Projection #298 >> current_angle=266.40000000 degrees (rotation around Z axis = 3.59999896)
+                             Source direction = (0.06279052,0.99802673,0.00000000) , position = (3.07311630,-57.71723938,0.00000000)
+         << Projection #299 >> current_angle=267.60000000 degrees (rotation around Z axis = 2.40000303)
+                             Source direction = (0.04187565,0.99912286,0.00000000) , position = (4.43258238,-57.78848648,0.00000000)
+         << Projection #300 >> current_angle=268.80000000 degrees (rotation around Z axis = 1.20000026)
+                             Source direction = (0.02094242,0.99978065,0.00000000) , position = (5.79324293,-57.83124542,0.00000000)
+
+    -- Reading voxel file 'phantom4.vox.gz':
+       Number of voxels in the input geometry file: 410 x 410 x 411 =  69089100
+       Size of the input voxels: 0.034900 x 0.034900 x 0.020260 cm  (voxel volume=0.000025 cm^3)
+       Voxel bounding box size: 14.308999 x 14.308999 x 8.326860 cm
+
+    -- Initializing the voxel material and density vector (527.108032 Mbytes)...
+       Total number of voxels read: 69089100
+       Total CPU memory allocated for voxels vector and data structures = 532.303406 Mbytes
+
+    -- Reading the material data files (MAX_MATERIALS=15):
+         Mat 1: File 'materiales/air__5-120keV.mcgpu.gz'
+                Nominal density = 0.001205 g/cm^3; Max density in voxels = 0.001225 g/cm^3
+                Number of energy values in the mean free path database: 23002.
+                Linear interpolation data correctly allocated (8.072601 Mbytes)
+                Lowest energy first bin = 5000.000000 eV, last bin = 120005.000000 eV; bin width = 5.000000 eV
+         Mat 2: File 'materiales/adipose__5-120keV.mcgpu.gz'
+                Nominal density = 0.920000 g/cm^3; Max density in voxels = 0.930000 g/cm^3
+         Mat 3: File 'materiales/glandular__5-120keV.mcgpu.gz'
+                Nominal density = 1.060000 g/cm^3; Max density in voxels = 1.040000 g/cm^3
+         Mat 4: File 'materiales/skin__5-120keV.mcgpu.gz'
+                Nominal density = 1.090000 g/cm^3; Max density in voxels = 1.090000 g/cm^3
+
+       ==> CUDA: 1 CUDA enabled GPU detected! Using device #0: "Tesla V100-PCIE-32GB"
+                 Compute capability: 7.0, Number multiprocessors: 80, Number cores: 5120
+                 Clock rate: 1.38 GHz, Global memory: 32494.125 Mbyte, Constant memory: 64.00 kbyte
+                 Shared memory per block: 48.00 kbyte, Registers per block: 64.00 kbyte
+                 CUDA Driver Version: 12.80, Runtime Version: 12.40
+
+       ==> CUDA: Constant data successfully copied to the device. CONSTANT memory used: 0.246094 kbytes (0.4%)
+       ==> CUDA: Device global memory correctly allocated. GLOBAL memory used: 540.426132 Mbytes (1.7%)
+       ==> CUDA: Launching kernel to initialize the device image to 0: number of blocks = 954, threads per block = 128
+                 Time spent allocating and copying memory to the device: 0.111966 s
+
+    -- INITIALIZATION finished: elapsed time = 18.355 s. 
+
+
+
+    -- MONTE CARLO LOOP phase. Time: Thu Dec 10 16:53:16 2026
+
+
+         << Skipping projection #1 of 300 >> Angle 270.000000 degrees: outside angular region of interest.
+         << Skipping projection #2 of 300 >> Angle 271.200000 degrees: outside angular region of interest.
+         << Skipping projection #3 of 300 >> Angle 272.400000 degrees: outside angular region of interest.
+         << Skipping projection #4 of 300 >> Angle 273.600000 degrees: outside angular region of interest.
+         << Skipping projection #5 of 300 >> Angle 274.800000 degrees: outside angular region of interest.
+         << Skipping projection #6 of 300 >> Angle 276.000000 degrees: outside angular region of interest.
+         << Skipping projection #7 of 300 >> Angle 277.200000 degrees: outside angular region of interest.
+         << Skipping projection #8 of 300 >> Angle 278.400000 degrees: outside angular region of interest.
+         << Skipping projection #9 of 300 >> Angle 279.600000 degrees: outside angular region of interest.
+         << Skipping projection #10 of 300 >> Angle 280.800000 degrees: outside angular region of interest.
+         << Skipping projection #11 of 300 >> Angle 282.000000 degrees: outside angular region of interest.
+         << Skipping projection #12 of 300 >> Angle 283.200000 degrees: outside angular region of interest.
+         << Skipping projection #13 of 300 >> Angle 284.400000 degrees: outside angular region of interest.
+         << Skipping projection #14 of 300 >> Angle 285.600000 degrees: outside angular region of interest.
+         << Skipping projection #15 of 300 >> Angle 286.800000 degrees: outside angular region of interest.
+         << Skipping projection #16 of 300 >> Angle 288.000000 degrees: outside angular region of interest.
+         << Skipping projection #17 of 300 >> Angle 289.200000 degrees: outside angular region of interest.
+         << Skipping projection #18 of 300 >> Angle 290.400000 degrees: outside angular region of interest.
+         << Skipping projection #19 of 300 >> Angle 291.600000 degrees: outside angular region of interest.
+         << Skipping projection #20 of 300 >> Angle 292.800000 degrees: outside angular region of interest.
+         << Skipping projection #21 of 300 >> Angle 294.000000 degrees: outside angular region of interest.
+         << Skipping projection #22 of 300 >> Angle 295.200000 degrees: outside angular region of interest.
+         << Skipping projection #23 of 300 >> Angle 296.400000 degrees: outside angular region of interest.
+         << Skipping projection #24 of 300 >> Angle 297.600000 degrees: outside angular region of interest.
+         << Skipping projection #25 of 300 >> Angle 298.800000 degrees: outside angular region of interest.
+         << Skipping projection #26 of 300 >> Angle 300.000000 degrees: outside angular region of interest.
+         << Skipping projection #27 of 300 >> Angle 301.200000 degrees: outside angular region of interest.
+         << Skipping projection #28 of 300 >> Angle 302.400000 degrees: outside angular region of interest.
+         << Skipping projection #29 of 300 >> Angle 303.600000 degrees: outside angular region of interest.
+         << Skipping projection #30 of 300 >> Angle 304.800000 degrees: outside angular region of interest.
+         << Skipping projection #31 of 300 >> Angle 306.000000 degrees: outside angular region of interest.
+         << Skipping projection #32 of 300 >> Angle 307.200000 degrees: outside angular region of interest.
+         << Skipping projection #33 of 300 >> Angle 308.400000 degrees: outside angular region of interest.
+         << Skipping projection #34 of 300 >> Angle 309.600000 degrees: outside angular region of interest.
+         << Skipping projection #35 of 300 >> Angle 310.800000 degrees: outside angular region of interest.
+         << Skipping projection #36 of 300 >> Angle 312.000000 degrees: outside angular region of interest.
+         << Skipping projection #37 of 300 >> Angle 313.200000 degrees: outside angular region of interest.
+         << Skipping projection #38 of 300 >> Angle 314.400000 degrees: outside angular region of interest.
+         << Skipping projection #39 of 300 >> Angle 315.600000 degrees: outside angular region of interest.
+         << Skipping projection #40 of 300 >> Angle 316.800000 degrees: outside angular region of interest.
+         << Skipping projection #41 of 300 >> Angle 318.000000 degrees: outside angular region of interest.
+         << Skipping projection #42 of 300 >> Angle 319.200000 degrees: outside angular region of interest.
+         << Skipping projection #43 of 300 >> Angle 320.400000 degrees: outside angular region of interest.
+         << Skipping projection #44 of 300 >> Angle 321.600000 degrees: outside angular region of interest.
+         << Skipping projection #45 of 300 >> Angle 322.800000 degrees: outside angular region of interest.
+         << Skipping projection #46 of 300 >> Angle 324.000000 degrees: outside angular region of interest.
+         << Skipping projection #47 of 300 >> Angle 325.200000 degrees: outside angular region of interest.
+         << Skipping projection #48 of 300 >> Angle 326.400000 degrees: outside angular region of interest.
+         << Skipping projection #49 of 300 >> Angle 327.600000 degrees: outside angular region of interest.
+         << Skipping projection #50 of 300 >> Angle 328.800000 degrees: outside angular region of interest.
+         << Skipping projection #51 of 300 >> Angle 330.000000 degrees: outside angular region of interest.
+         << Skipping projection #52 of 300 >> Angle 331.200000 degrees: outside angular region of interest.
+         << Skipping projection #53 of 300 >> Angle 332.400000 degrees: outside angular region of interest.
+         << Skipping projection #54 of 300 >> Angle 333.600000 degrees: outside angular region of interest.
+         << Skipping projection #55 of 300 >> Angle 334.800000 degrees: outside angular region of interest.
+         << Skipping projection #56 of 300 >> Angle 336.000000 degrees: outside angular region of interest.
+         << Skipping projection #57 of 300 >> Angle 337.200000 degrees: outside angular region of interest.
+         << Skipping projection #58 of 300 >> Angle 338.400000 degrees: outside angular region of interest.
+         << Skipping projection #59 of 300 >> Angle 339.600000 degrees: outside angular region of interest.
+         << Skipping projection #60 of 300 >> Angle 340.800000 degrees: outside angular region of interest.
+         << Skipping projection #61 of 300 >> Angle 342.000000 degrees: outside angular region of interest.
+         << Skipping projection #62 of 300 >> Angle 343.200000 degrees: outside angular region of interest.
+         << Skipping projection #63 of 300 >> Angle 344.400000 degrees: outside angular region of interest.
+         << Skipping projection #64 of 300 >> Angle 345.600000 degrees: outside angular region of interest.
+         << Skipping projection #65 of 300 >> Angle 346.800000 degrees: outside angular region of interest.
+         << Skipping projection #66 of 300 >> Angle 348.000000 degrees: outside angular region of interest.
+         << Skipping projection #67 of 300 >> Angle 349.200000 degrees: outside angular region of interest.
+         << Skipping projection #68 of 300 >> Angle 350.400000 degrees: outside angular region of interest.
+         << Skipping projection #69 of 300 >> Angle 351.600000 degrees: outside angular region of interest.
+         << Skipping projection #70 of 300 >> Angle 352.800000 degrees: outside angular region of interest.
+         << Skipping projection #71 of 300 >> Angle 354.000000 degrees: outside angular region of interest.
+         << Skipping projection #72 of 300 >> Angle 355.200000 degrees: outside angular region of interest.
+         << Skipping projection #73 of 300 >> Angle 356.400000 degrees: outside angular region of interest.
+         << Skipping projection #74 of 300 >> Angle 357.600000 degrees: outside angular region of interest.
+         << Skipping projection #75 of 300 >> Angle 358.800000 degrees: outside angular region of interest.
+         << Skipping projection #76 of 300 >> Angle 360.000000 degrees: outside angular region of interest.
+         << Skipping projection #77 of 300 >> Angle 361.200000 degrees: outside angular region of interest.
+         << Skipping projection #78 of 300 >> Angle 362.400000 degrees: outside angular region of interest.
+         << Skipping projection #79 of 300 >> Angle 363.600000 degrees: outside angular region of interest.
+         << Skipping projection #80 of 300 >> Angle 364.800000 degrees: outside angular region of interest.
+         << Skipping projection #81 of 300 >> Angle 366.000000 degrees: outside angular region of interest.
+         << Skipping projection #82 of 300 >> Angle 367.200000 degrees: outside angular region of interest.
+         << Skipping projection #83 of 300 >> Angle 368.400000 degrees: outside angular region of interest.
+         << Skipping projection #84 of 300 >> Angle 369.600000 degrees: outside angular region of interest.
+         << Skipping projection #85 of 300 >> Angle 370.800000 degrees: outside angular region of interest.
+         << Skipping projection #86 of 300 >> Angle 372.000000 degrees: outside angular region of interest.
+         << Skipping projection #87 of 300 >> Angle 373.200000 degrees: outside angular region of interest.
+         << Skipping projection #88 of 300 >> Angle 374.400000 degrees: outside angular region of interest.
+         << Skipping projection #89 of 300 >> Angle 375.600000 degrees: outside angular region of interest.
+         << Skipping projection #90 of 300 >> Angle 376.800000 degrees: outside angular region of interest.
+         << Skipping projection #91 of 300 >> Angle 378.000000 degrees: outside angular region of interest.
+         << Skipping projection #92 of 300 >> Angle 379.200000 degrees: outside angular region of interest.
+         << Skipping projection #93 of 300 >> Angle 380.400000 degrees: outside angular region of interest.
+         << Skipping projection #94 of 300 >> Angle 381.600000 degrees: outside angular region of interest.
+         << Skipping projection #95 of 300 >> Angle 382.800000 degrees: outside angular region of interest.
+         << Skipping projection #96 of 300 >> Angle 384.000000 degrees: outside angular region of interest.
+         << Skipping projection #97 of 300 >> Angle 385.200000 degrees: outside angular region of interest.
+         << Skipping projection #98 of 300 >> Angle 386.400000 degrees: outside angular region of interest.
+         << Skipping projection #99 of 300 >> Angle 387.600000 degrees: outside angular region of interest.
+         << Skipping projection #100 of 300 >> Angle 388.800000 degrees: outside angular region of interest.
+         << Skipping projection #101 of 300 >> Angle 390.000000 degrees: outside angular region of interest.
+         << Skipping projection #102 of 300 >> Angle 391.200000 degrees: outside angular region of interest.
+         << Skipping projection #103 of 300 >> Angle 392.400000 degrees: outside angular region of interest.
+         << Skipping projection #104 of 300 >> Angle 393.600000 degrees: outside angular region of interest.
+         << Skipping projection #105 of 300 >> Angle 394.800000 degrees: outside angular region of interest.
+         << Skipping projection #106 of 300 >> Angle 396.000000 degrees: outside angular region of interest.
+         << Skipping projection #107 of 300 >> Angle 397.200000 degrees: outside angular region of interest.
+         << Skipping projection #108 of 300 >> Angle 398.400000 degrees: outside angular region of interest.
+         << Skipping projection #109 of 300 >> Angle 399.600000 degrees: outside angular region of interest.
+         << Skipping projection #110 of 300 >> Angle 400.800000 degrees: outside angular region of interest.
+         << Skipping projection #111 of 300 >> Angle 402.000000 degrees: outside angular region of interest.
+         << Skipping projection #112 of 300 >> Angle 403.200000 degrees: outside angular region of interest.
+         << Skipping projection #113 of 300 >> Angle 404.400000 degrees: outside angular region of interest.
+         << Skipping projection #114 of 300 >> Angle 405.600000 degrees: outside angular region of interest.
+         << Skipping projection #115 of 300 >> Angle 406.800000 degrees: outside angular region of interest.
+         << Skipping projection #116 of 300 >> Angle 408.000000 degrees: outside angular region of interest.
+         << Skipping projection #117 of 300 >> Angle 409.200000 degrees: outside angular region of interest.
+         << Skipping projection #118 of 300 >> Angle 410.400000 degrees: outside angular region of interest.
+         << Skipping projection #119 of 300 >> Angle 411.600000 degrees: outside angular region of interest.
+         << Skipping projection #120 of 300 >> Angle 412.800000 degrees: outside angular region of interest.
+         << Skipping projection #121 of 300 >> Angle 414.000000 degrees: outside angular region of interest.
+         << Skipping projection #122 of 300 >> Angle 415.200000 degrees: outside angular region of interest.
+         << Skipping projection #123 of 300 >> Angle 416.400000 degrees: outside angular region of interest.
+         << Skipping projection #124 of 300 >> Angle 417.600000 degrees: outside angular region of interest.
+         << Skipping projection #125 of 300 >> Angle 418.800000 degrees: outside angular region of interest.
+         << Skipping projection #126 of 300 >> Angle 420.000000 degrees: outside angular region of interest.
+         << Skipping projection #127 of 300 >> Angle 421.200000 degrees: outside angular region of interest.
+         << Skipping projection #128 of 300 >> Angle 422.400000 degrees: outside angular region of interest.
+         << Skipping projection #129 of 300 >> Angle 423.600000 degrees: outside angular region of interest.
+         << Skipping projection #130 of 300 >> Angle 424.800000 degrees: outside angular region of interest.
+         << Skipping projection #131 of 300 >> Angle 426.000000 degrees: outside angular region of interest.
+         << Skipping projection #132 of 300 >> Angle 427.200000 degrees: outside angular region of interest.
+         << Skipping projection #133 of 300 >> Angle 428.400000 degrees: outside angular region of interest.
+         << Skipping projection #134 of 300 >> Angle 429.600000 degrees: outside angular region of interest.
+         << Skipping projection #135 of 300 >> Angle 430.800000 degrees: outside angular region of interest.
+         << Skipping projection #136 of 300 >> Angle 432.000000 degrees: outside angular region of interest.
+         << Skipping projection #137 of 300 >> Angle 433.200000 degrees: outside angular region of interest.
+         << Skipping projection #138 of 300 >> Angle 434.400000 degrees: outside angular region of interest.
+         << Skipping projection #139 of 300 >> Angle 435.600000 degrees: outside angular region of interest.
+         << Skipping projection #140 of 300 >> Angle 436.800000 degrees: outside angular region of interest.
+         << Skipping projection #141 of 300 >> Angle 438.000000 degrees: outside angular region of interest.
+         << Skipping projection #142 of 300 >> Angle 439.200000 degrees: outside angular region of interest.
+         << Skipping projection #143 of 300 >> Angle 440.400000 degrees: outside angular region of interest.
+         << Skipping projection #144 of 300 >> Angle 441.600000 degrees: outside angular region of interest.
+         << Skipping projection #145 of 300 >> Angle 442.800000 degrees: outside angular region of interest.
+         << Skipping projection #146 of 300 >> Angle 444.000000 degrees: outside angular region of interest.
+         << Skipping projection #147 of 300 >> Angle 445.200000 degrees: outside angular region of interest.
+         << Skipping projection #148 of 300 >> Angle 446.400000 degrees: outside angular region of interest.
+         << Skipping projection #149 of 300 >> Angle 447.600000 degrees: outside angular region of interest.
+         << Skipping projection #150 of 300 >> Angle 448.800000 degrees: outside angular region of interest.
+         << Skipping projection #151 of 300 >> Angle 450.000000 degrees: outside angular region of interest.
+         << Skipping projection #152 of 300 >> Angle 451.200000 degrees: outside angular region of interest.
+         << Skipping projection #153 of 300 >> Angle 452.400000 degrees: outside angular region of interest.
+         << Skipping projection #154 of 300 >> Angle 453.600000 degrees: outside angular region of interest.
+         << Skipping projection #155 of 300 >> Angle 454.800000 degrees: outside angular region of interest.
+         << Skipping projection #156 of 300 >> Angle 456.000000 degrees: outside angular region of interest.
+         << Skipping projection #157 of 300 >> Angle 457.200000 degrees: outside angular region of interest.
+         << Skipping projection #158 of 300 >> Angle 458.400000 degrees: outside angular region of interest.
+         << Skipping projection #159 of 300 >> Angle 459.600000 degrees: outside angular region of interest.
+         << Skipping projection #160 of 300 >> Angle 460.800000 degrees: outside angular region of interest.
+         << Skipping projection #161 of 300 >> Angle 462.000000 degrees: outside angular region of interest.
+         << Skipping projection #162 of 300 >> Angle 463.200000 degrees: outside angular region of interest.
+         << Skipping projection #163 of 300 >> Angle 464.400000 degrees: outside angular region of interest.
+         << Skipping projection #164 of 300 >> Angle 465.600000 degrees: outside angular region of interest.
+         << Skipping projection #165 of 300 >> Angle 466.800000 degrees: outside angular region of interest.
+         << Skipping projection #166 of 300 >> Angle 468.000000 degrees: outside angular region of interest.
+         << Skipping projection #167 of 300 >> Angle 469.200000 degrees: outside angular region of interest.
+         << Skipping projection #168 of 300 >> Angle 470.400000 degrees: outside angular region of interest.
+         << Skipping projection #169 of 300 >> Angle 471.600000 degrees: outside angular region of interest.
+         << Skipping projection #170 of 300 >> Angle 472.800000 degrees: outside angular region of interest.
+         << Skipping projection #171 of 300 >> Angle 474.000000 degrees: outside angular region of interest.
+         << Skipping projection #172 of 300 >> Angle 475.200000 degrees: outside angular region of interest.
+         << Skipping projection #173 of 300 >> Angle 476.400000 degrees: outside angular region of interest.
+         << Skipping projection #174 of 300 >> Angle 477.600000 degrees: outside angular region of interest.
+         << Skipping projection #175 of 300 >> Angle 478.800000 degrees: outside angular region of interest.
+         << Skipping projection #176 of 300 >> Angle 480.000000 degrees: outside angular region of interest.
+         << Skipping projection #177 of 300 >> Angle 481.200000 degrees: outside angular region of interest.
+         << Skipping projection #178 of 300 >> Angle 482.400000 degrees: outside angular region of interest.
+         << Skipping projection #179 of 300 >> Angle 483.600000 degrees: outside angular region of interest.
+         << Skipping projection #180 of 300 >> Angle 484.800000 degrees: outside angular region of interest.
+         << Skipping projection #181 of 300 >> Angle 486.000000 degrees: outside angular region of interest.
+         << Skipping projection #182 of 300 >> Angle 487.200000 degrees: outside angular region of interest.
+         << Skipping projection #183 of 300 >> Angle 488.400000 degrees: outside angular region of interest.
+         << Skipping projection #184 of 300 >> Angle 489.600000 degrees: outside angular region of interest.
+         << Skipping projection #185 of 300 >> Angle 490.800000 degrees: outside angular region of interest.
+         << Skipping projection #186 of 300 >> Angle 492.000000 degrees: outside angular region of interest.
+         << Skipping projection #187 of 300 >> Angle 493.200000 degrees: outside angular region of interest.
+         << Skipping projection #188 of 300 >> Angle 494.400000 degrees: outside angular region of interest.
+         << Skipping projection #189 of 300 >> Angle 495.600000 degrees: outside angular region of interest.
+         << Skipping projection #190 of 300 >> Angle 496.800000 degrees: outside angular region of interest.
+         << Skipping projection #191 of 300 >> Angle 498.000000 degrees: outside angular region of interest.
+         << Skipping projection #192 of 300 >> Angle 499.200000 degrees: outside angular region of interest.
+         << Skipping projection #193 of 300 >> Angle 500.400000 degrees: outside angular region of interest.
+         << Skipping projection #194 of 300 >> Angle 501.600000 degrees: outside angular region of interest.
+         << Skipping projection #195 of 300 >> Angle 502.800000 degrees: outside angular region of interest.
+         << Skipping projection #196 of 300 >> Angle 504.000000 degrees: outside angular region of interest.
+         << Skipping projection #197 of 300 >> Angle 505.200000 degrees: outside angular region of interest.
+         << Skipping projection #198 of 300 >> Angle 506.400000 degrees: outside angular region of interest.
+         << Skipping projection #199 of 300 >> Angle 507.600000 degrees: outside angular region of interest.
+         << Skipping projection #200 of 300 >> Angle 508.800000 degrees: outside angular region of interest.
+         << Skipping projection #201 of 300 >> Angle 510.000000 degrees: outside angular region of interest.
+         << Skipping projection #202 of 300 >> Angle 511.200000 degrees: outside angular region of interest.
+         << Skipping projection #203 of 300 >> Angle 512.400000 degrees: outside angular region of interest.
+         << Skipping projection #204 of 300 >> Angle 513.600000 degrees: outside angular region of interest.
+         << Skipping projection #205 of 300 >> Angle 514.800000 degrees: outside angular region of interest.
+         << Skipping projection #206 of 300 >> Angle 516.000000 degrees: outside angular region of interest.
+         << Skipping projection #207 of 300 >> Angle 517.200000 degrees: outside angular region of interest.
+         << Skipping projection #208 of 300 >> Angle 518.400000 degrees: outside angular region of interest.
+         << Skipping projection #209 of 300 >> Angle 519.600000 degrees: outside angular region of interest.
+         << Skipping projection #210 of 300 >> Angle 520.800000 degrees: outside angular region of interest.
+
+
+
+   << Simulating Projection 211 of 300 >> Angle: 522.000000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 2008).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 211 of 300: angle from X axis = 522.000000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.89
+              Speed [x-rays/s]:    575230452.12
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.081%
+              Maximum energy detected in pixel 54617: (x,y)=(167,165). Maximum pixel value = 43.071118 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 212 of 300 >> Angle: 523.200000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1888367100).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 212 of 300: angle from X axis = 523.200000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.89
+              Speed [x-rays/s]:    575167383.42
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.079%
+              Maximum energy detected in pixel 60864: (x,y)=(144,184). Maximum pixel value = 43.163601 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 213 of 300 >> Angle: 524.400000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 258494030).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 213 of 300: angle from X axis = 524.400000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.91
+              Speed [x-rays/s]:    574861230.42
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.078%
+              Maximum energy detected in pixel 57242: (x,y)=(152,173). Maximum pixel value = 43.140616 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 214 of 300 >> Angle: 525.600000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1138315191).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 214 of 300: angle from X axis = 525.600000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.92
+              Speed [x-rays/s]:    574730360.76
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.077%
+              Maximum energy detected in pixel 57254: (x,y)=(164,173). Maximum pixel value = 43.172430 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 215 of 300 >> Angle: 526.800000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1248005648).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 215 of 300: angle from X axis = 526.800000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.91
+              Speed [x-rays/s]:    574813788.40
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.078%
+              Maximum energy detected in pixel 60233: (x,y)=(173,182). Maximum pixel value = 43.104749 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 216 of 300 >> Angle: 528.000000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1729757973).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 216 of 300: angle from X axis = 528.000000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.92
+              Speed [x-rays/s]:    574561367.14
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.079%
+              Maximum energy detected in pixel 58580: (x,y)=(170,177). Maximum pixel value = 43.153005 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 217 of 300 >> Angle: 529.200000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1215914109).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 217 of 300: angle from X axis = 529.200000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.92
+              Speed [x-rays/s]:    574562537.66
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.081%
+              Maximum energy detected in pixel 60221: (x,y)=(161,182). Maximum pixel value = 43.109145 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 218 of 300 >> Angle: 530.400000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 290771205).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 218 of 300: angle from X axis = 530.400000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.92
+              Speed [x-rays/s]:    574647440.55
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.083%
+              Maximum energy detected in pixel 60884: (x,y)=(164,184). Maximum pixel value = 43.112034 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 219 of 300 >> Angle: 531.600000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 127230126).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 219 of 300: angle from X axis = 531.600000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.93
+              Speed [x-rays/s]:    574440643.96
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.086%
+              Maximum energy detected in pixel 54933: (x,y)=(153,166). Maximum pixel value = 43.213051 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 220 of 300 >> Angle: 532.800000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1285544808).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 220 of 300: angle from X axis = 532.800000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.92
+              Speed [x-rays/s]:    574567721.42
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.091%
+              Maximum energy detected in pixel 51323: (x,y)=(173,155). Maximum pixel value = 43.143018 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 221 of 300 >> Angle: 534.000000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1115661833).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 221 of 300: angle from X axis = 534.000000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.92
+              Speed [x-rays/s]:    574716604.13
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.096%
+              Maximum energy detected in pixel 58907: (x,y)=(167,178). Maximum pixel value = 43.111921 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 222 of 300 >> Angle: 535.200000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 75595979).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 222 of 300: angle from X axis = 535.200000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.90
+              Speed [x-rays/s]:    575009613.99
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.101%
+              Maximum energy detected in pixel 59270: (x,y)=(200,179). Maximum pixel value = 43.108129 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 223 of 300 >> Angle: 536.400000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 570646894).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 223 of 300: angle from X axis = 536.400000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.90
+              Speed [x-rays/s]:    575023794.06
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.107%
+              Maximum energy detected in pixel 56935: (x,y)=(175,172). Maximum pixel value = 43.089641 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 224 of 300 >> Angle: 537.600000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1604682747).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 224 of 300: angle from X axis = 537.600000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.90
+              Speed [x-rays/s]:    575021505.11
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.113%
+              Maximum energy detected in pixel 51980: (x,y)=(170,157). Maximum pixel value = 43.100044 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 225 of 300 >> Angle: 538.800000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1145992504).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 225 of 300: angle from X axis = 538.800000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.88
+              Speed [x-rays/s]:    575335671.88
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.120%
+              Maximum energy detected in pixel 59192: (x,y)=(122,179). Maximum pixel value = 43.121936 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 226 of 300 >> Angle: 540.000000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1188644153).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 226 of 300: angle from X axis = 540.000000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.87
+              Speed [x-rays/s]:    575480796.34
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.128%
+              Maximum energy detected in pixel 58274: (x,y)=(194,176). Maximum pixel value = 43.091391 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 227 of 300 >> Angle: 541.200000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1773916876).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 227 of 300: angle from X axis = 541.200000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.87
+              Speed [x-rays/s]:    575628548.89
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.135%
+              Maximum energy detected in pixel 52300: (x,y)=(160,158). Maximum pixel value = 43.096115 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 228 of 300 >> Angle: 542.400000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1061078127).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 228 of 300: angle from X axis = 542.400000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.86
+              Speed [x-rays/s]:    575807165.04
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.143%
+              Maximum energy detected in pixel 58570: (x,y)=(160,177). Maximum pixel value = 43.182655 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 229 of 300 >> Angle: 543.600000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 922430554).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 229 of 300: angle from X axis = 543.600000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.85
+              Speed [x-rays/s]:    575874424.31
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.153%
+              Maximum energy detected in pixel 60868: (x,y)=(148,184). Maximum pixel value = 43.204899 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 230 of 300 >> Angle: 544.800000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1630348982).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 230 of 300: angle from X axis = 544.800000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.83
+              Speed [x-rays/s]:    576260666.63
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.161%
+              Maximum energy detected in pixel 56589: (x,y)=(159,171). Maximum pixel value = 43.160426 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 231 of 300 >> Angle: 546.000000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 805884057).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 231 of 300: angle from X axis = 546.000000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.84
+              Speed [x-rays/s]:    576128000.87
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.171%
+              Maximum energy detected in pixel 53939: (x,y)=(149,163). Maximum pixel value = 43.096394 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 232 of 300 >> Angle: 547.200000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 238789153).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 232 of 300: angle from X axis = 547.200000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.82
+              Speed [x-rays/s]:    576561708.03
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.181%
+              Maximum energy detected in pixel 53928: (x,y)=(138,163). Maximum pixel value = 43.123537 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 233 of 300 >> Angle: 548.400000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 650124311).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 233 of 300: angle from X axis = 548.400000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.77
+              Speed [x-rays/s]:    577472240.20
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.192%
+              Maximum energy detected in pixel 52313: (x,y)=(173,158). Maximum pixel value = 43.137111 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 234 of 300 >> Angle: 549.600000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 872411846).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 234 of 300: angle from X axis = 549.600000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.76
+              Speed [x-rays/s]:    577685301.37
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.204%
+              Maximum energy detected in pixel 58566: (x,y)=(156,177). Maximum pixel value = 43.139517 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 235 of 300 >> Angle: 550.800000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1184213320).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 235 of 300: angle from X axis = 550.800000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.74
+              Speed [x-rays/s]:    578063125.77
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.217%
+              Maximum energy detected in pixel 60211: (x,y)=(151,182). Maximum pixel value = 43.093759 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 236 of 300 >> Angle: 552.000000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1873988451).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 236 of 300: angle from X axis = 552.000000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.72
+              Speed [x-rays/s]:    578421898.44
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.231%
+              Maximum energy detected in pixel 59890: (x,y)=(160,181). Maximum pixel value = 43.114811 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 237 of 300 >> Angle: 553.200000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1142008795).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 237 of 300: angle from X axis = 553.200000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.70
+              Speed [x-rays/s]:    578835532.96
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.246%
+              Maximum energy detected in pixel 57893: (x,y)=(143,175). Maximum pixel value = 43.143314 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 238 of 300 >> Angle: 554.400000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 978346499).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 238 of 300: angle from X axis = 554.400000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.67
+              Speed [x-rays/s]:    579252969.78
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.262%
+              Maximum energy detected in pixel 54622: (x,y)=(172,165). Maximum pixel value = 43.128603 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 239 of 300 >> Angle: 555.600000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1688668198).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 239 of 300: angle from X axis = 555.600000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.65
+              Speed [x-rays/s]:    579681713.22
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.278%
+              Maximum energy detected in pixel 58571: (x,y)=(161,177). Maximum pixel value = 43.132622 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+
+
+
+   << Simulating Projection 240 of 300 >> Angle: 556.800000 degrees.
+
+
+
+        ==> CUDA: Executing 59069 blocks of 128 threads, with 2350 histories in each thread: 17767955200 histories in total (random seed: 1770140039).
+
+
+          *** IMAGE TALLY PERFORMANCE REPORT ***
+              CT projection 240 of 300: angle from X axis = 556.800000 
+              Simulated x rays:    17767955200
+              Simulation time [s]: 30.63
+              Speed [x-rays/s]:    580162234.90
+
+              Fraction of initial energy arriving at the detector (over the mean energy of the spectrum):  85.296%
+              Maximum energy detected in pixel 60868: (x,y)=(148,184). Maximum pixel value = 43.087889 eV/cm^2
+
+       ==> CUDA: Launching kernel to reset the device image to 0: number of blocks = 954, threads per block = 128
+         << Skipping projection #241 of 300 >> Angle 558.000000 degrees: outside angular region of interest.
+         << Skipping projection #242 of 300 >> Angle 559.200000 degrees: outside angular region of interest.
+         << Skipping projection #243 of 300 >> Angle 560.400000 degrees: outside angular region of interest.
+         << Skipping projection #244 of 300 >> Angle 561.600000 degrees: outside angular region of interest.
+         << Skipping projection #245 of 300 >> Angle 562.800000 degrees: outside angular region of interest.
+         << Skipping projection #246 of 300 >> Angle 564.000000 degrees: outside angular region of interest.
+         << Skipping projection #247 of 300 >> Angle 565.200000 degrees: outside angular region of interest.
+         << Skipping projection #248 of 300 >> Angle 566.400000 degrees: outside angular region of interest.
+         << Skipping projection #249 of 300 >> Angle 567.600000 degrees: outside angular region of interest.
+         << Skipping projection #250 of 300 >> Angle 568.800000 degrees: outside angular region of interest.
+         << Skipping projection #251 of 300 >> Angle 570.000000 degrees: outside angular region of interest.
+         << Skipping projection #252 of 300 >> Angle 571.200000 degrees: outside angular region of interest.
+         << Skipping projection #253 of 300 >> Angle 572.400000 degrees: outside angular region of interest.
+         << Skipping projection #254 of 300 >> Angle 573.600000 degrees: outside angular region of interest.
+         << Skipping projection #255 of 300 >> Angle 574.800000 degrees: outside angular region of interest.
+         << Skipping projection #256 of 300 >> Angle 576.000000 degrees: outside angular region of interest.
+         << Skipping projection #257 of 300 >> Angle 577.200000 degrees: outside angular region of interest.
+         << Skipping projection #258 of 300 >> Angle 578.400000 degrees: outside angular region of interest.
+         << Skipping projection #259 of 300 >> Angle 579.600000 degrees: outside angular region of interest.
+         << Skipping projection #260 of 300 >> Angle 580.800000 degrees: outside angular region of interest.
+         << Skipping projection #261 of 300 >> Angle 582.000000 degrees: outside angular region of interest.
+         << Skipping projection #262 of 300 >> Angle 583.200000 degrees: outside angular region of interest.
+         << Skipping projection #263 of 300 >> Angle 584.400000 degrees: outside angular region of interest.
+         << Skipping projection #264 of 300 >> Angle 585.600000 degrees: outside angular region of interest.
+         << Skipping projection #265 of 300 >> Angle 586.800000 degrees: outside angular region of interest.
+         << Skipping projection #266 of 300 >> Angle 588.000000 degrees: outside angular region of interest.
+         << Skipping projection #267 of 300 >> Angle 589.200000 degrees: outside angular region of interest.
+         << Skipping projection #268 of 300 >> Angle 590.400000 degrees: outside angular region of interest.
+         << Skipping projection #269 of 300 >> Angle 591.600000 degrees: outside angular region of interest.
+         << Skipping projection #270 of 300 >> Angle 592.800000 degrees: outside angular region of interest.
+         << Skipping projection #271 of 300 >> Angle 594.000000 degrees: outside angular region of interest.
+         << Skipping projection #272 of 300 >> Angle 595.200000 degrees: outside angular region of interest.
+         << Skipping projection #273 of 300 >> Angle 596.400000 degrees: outside angular region of interest.
+         << Skipping projection #274 of 300 >> Angle 597.600000 degrees: outside angular region of interest.
+         << Skipping projection #275 of 300 >> Angle 598.800000 degrees: outside angular region of interest.
+         << Skipping projection #276 of 300 >> Angle 600.000000 degrees: outside angular region of interest.
+         << Skipping projection #277 of 300 >> Angle 601.200000 degrees: outside angular region of interest.
+         << Skipping projection #278 of 300 >> Angle 602.400000 degrees: outside angular region of interest.
+         << Skipping projection #279 of 300 >> Angle 603.600000 degrees: outside angular region of interest.
+         << Skipping projection #280 of 300 >> Angle 604.800000 degrees: outside angular region of interest.
+         << Skipping projection #281 of 300 >> Angle 606.000000 degrees: outside angular region of interest.
+         << Skipping projection #282 of 300 >> Angle 607.200000 degrees: outside angular region of interest.
+         << Skipping projection #283 of 300 >> Angle 608.400000 degrees: outside angular region of interest.
+         << Skipping projection #284 of 300 >> Angle 609.600000 degrees: outside angular region of interest.
+         << Skipping projection #285 of 300 >> Angle 610.800000 degrees: outside angular region of interest.
+         << Skipping projection #286 of 300 >> Angle 612.000000 degrees: outside angular region of interest.
+         << Skipping projection #287 of 300 >> Angle 613.200000 degrees: outside angular region of interest.
+         << Skipping projection #288 of 300 >> Angle 614.400000 degrees: outside angular region of interest.
+         << Skipping projection #289 of 300 >> Angle 615.600000 degrees: outside angular region of interest.
+         << Skipping projection #290 of 300 >> Angle 616.800000 degrees: outside angular region of interest.
+         << Skipping projection #291 of 300 >> Angle 618.000000 degrees: outside angular region of interest.
+         << Skipping projection #292 of 300 >> Angle 619.200000 degrees: outside angular region of interest.
+         << Skipping projection #293 of 300 >> Angle 620.400000 degrees: outside angular region of interest.
+         << Skipping projection #294 of 300 >> Angle 621.600000 degrees: outside angular region of interest.
+         << Skipping projection #295 of 300 >> Angle 622.800000 degrees: outside angular region of interest.
+         << Skipping projection #296 of 300 >> Angle 624.000000 degrees: outside angular region of interest.
+         << Skipping projection #297 of 300 >> Angle 625.200000 degrees: outside angular region of interest.
+         << Skipping projection #298 of 300 >> Angle 626.400000 degrees: outside angular region of interest.
+         << Skipping projection #299 of 300 >> Angle 627.600000 degrees: outside angular region of interest.
+         << Skipping projection #300 of 300 >> Angle 628.800000 degrees: outside angular region of interest.
+       ==> CUDA: Time freeing the device memory and ending the GPU threads: 0.030392 s
+
+
+          *** MATERIALS TOTAL DOSE TALLY REPORT ***
+
+              Dose deposited in each material defined in the input file (tallied directly per material, not per voxel):
+              The results of this tally should be equal to the voxel tally doses for an ROI covering all voxels.
+
+  [MAT]  [DOSE eV/g/hist]  [2*std_dev]  [Rel_error 2*std_dev, %]  [E_dep eV/hist]  [MASS_TOTAL g]
+ =================================================================================================
+	1	1.47462		0.00014		0.01		2.25		1.52731
+	2	0.53855		0.00000		0.00		148.98		276.62522
+	3	0.51804		0.00001		0.00		67.35		130.00832
+	4	1.04656		0.00002		0.00		40.68		38.87238
+
+     WARNING: it is possible that the unsigned long long int counter used to tally the standard deviation overflowed (>2^64).
+              The standard deviation may be incorrectly measured, but it will surely be very small (<< 1%).
+              Max counter (mat=2): E_dep = 79409683461441005 , E_dep^2 = 1350001789690534047
+
+
+
+       ==> CUDA: Time reporting the dose data: 0.000027 s
+
+
+
+    -- SIMULATION FINISHED!
+
+
+       ****** TOTAL SIMULATION PERFORMANCE (including initialization and reporting) ******
+
+          >>> Execution time including initialization, transport and report: 948.253 s.
+          >>> Time spent in the Monte Carlo transport only: 925.208 s.
+          >>> Time spent in initialization, reporting and clean up: 23.045 s.
+
+          >>> Total number of simulated x rays:  5330386560000
+          >>> Total speed (using 1 thread, including initialization time) [x-rays/s]:  5621269528.62
+
+
+****** Code execution finished on: Thu Dec 10 17:08:53 2026
+
+
+
+real	15m55.641s
+user	15m47.680s
+sys	0m0.583s
+Thu Dec 10 17:08:53 CST 2026
+Proyecciones .raw en la carpeta: 240 de 300

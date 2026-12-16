@@ -1,0 +1,35 @@
+== Nodo: kura-0b.cnca  CPUs: 40  Model name: Intel(R) Xeon(R) Silver 4316 CPU @ 2.30GHz
+Preprocesado de 300 proyecciones de 330 x 370: 1.6 s
+Fracción de radiación dispersa detrás de la mama: 5.2 % (MC-GPU la incluye; produce 'cupping' en la imagen)
+Retroproyección (286 x 286 x 167 vóxeles, 1 hilos): 55.78 s
+Retroproyección (286 x 286 x 167 vóxeles, 2 hilos): 27.91 s
+Retroproyección (286 x 286 x 167 vóxeles, 4 hilos): 14.00 s
+Retroproyección (286 x 286 x 167 vóxeles, 8 hilos): 6.99 s
+Retroproyección (286 x 286 x 167 vóxeles, 16 hilos): 4.02 s
+Retroproyección (286 x 286 x 167 vóxeles, 20 hilos): 3.40 s
+Retroproyección (286 x 286 x 167 vóxeles, 32 hilos): 3.63 s
+Retroproyección (286 x 286 x 167 vóxeles, 40 hilos): 2.91 s
+
+Escalado fuerte de la retroproyección (mismo problema, más hilos):
+ hilos   tiempo (s)   aceleración   eficiencia
+     1        55.78          1.00         100 %
+     2        27.91          2.00         100 %
+     4        14.00          3.98         100 %
+     8         6.99          7.98         100 %
+    16         4.02         13.88          87 %
+    20         3.40         16.42          82 %
+    32         3.63         15.38          48 %
+    40         2.91         19.17          48 %
+Escrito phantom4_ct_mu.mhd (286 x 286 x 167, vóxel 0.5 mm)
+
+μ reconstruido frente al ideal a 25 keV (interior de cada tejido, sin bordes):
+  adiposo  : 0.261 ± 0.008 1/cm   (ideal 0.357)
+  glandular: 0.309 ± 0.014 1/cm   (ideal 0.493)
+  piel     : 0.360 ± 0.020 1/cm   (ideal 0.534)
+  Contraste glandular-adiposo / ruido del adiposo: 6.0
+Escrito phantom4_ct_visor.mhd (143 x 143 x 83) para el visor 3D
+Escrito phantom4_ct_cortes.png
+
+real	2m3.554s
+user	10m40.320s
+sys	0m2.866s

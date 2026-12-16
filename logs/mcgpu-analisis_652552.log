@@ -1,0 +1,44 @@
+== Nodo: kura-0b.cnca  Python: Python 3.7.7 :: Intel(R) Corporation
+numpy 1.17.5 matplotlib 3.1.2
+  lote  1: phantom4_esc3_2p0e09_s1001_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  2: phantom4_esc3_2p0e09_s1002_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  3: phantom4_esc3_2p0e09_s1003_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  4: phantom4_esc3_2p0e09_s1004_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  5: phantom4_esc3_2p0e09_s1005_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  6: phantom4_esc3_2p0e09_s1006_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  7: phantom4_esc3_2p0e09_s1007_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  8: phantom4_esc3_2p0e09_s1008_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote  9: phantom4_esc3_2p0e09_s1009_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+  lote 10: phantom4_esc3_2p0e09_s1010_dosis.dat.raw  MGD/historia = 3.2007e-13 mGy
+
+10 lotes, 6.000e+12 historias simuladas en total
+MGD por historia: 3.2007e-13 mGy (dispersión entre lotes 0.00 %)
+MGD por fotón del medio cono clínico: 6.4014e-13 mGy
+MGD por (fotones por proyección): 1.920e-10 mGy  (tablas 2 y S2, escáner 3, Phantom 1/2/3/10: 1,8 a 2,45e-10)
+Fotones del medio cono para 5.0 mGy: 7.811e+12 en total, 2.604e+10 por proyección
+Incertidumbre por lotes (1 sigma, error estándar de la media):
+  adiposo  : mediana 1.00 % por vóxel
+  glandular: mediana 0.91 % por vóxel
+  piel     : mediana 0.64 % por vóxel
+
+Dosis por tejido (MGD normalizada a 5 mGy):
+  adiposo  : media  4.23 mGy, COV  19.8 %, percentil 5-95: 2.66-5.40 mGy
+  glandular: media  5.00 mGy, COV  22.5 %, percentil 5-95: 3.29-6.97 mGy
+  piel     : media  9.02 mGy, COV   6.2 %, percentil 5-95: 8.10-9.74 mGy
+  Piel / MGD = 1.80
+
+Dosis glandular media por profundidad (desde la pared torácica):
+  z =  0.36 cm:  3.42 mGy
+  z =  1.86 cm:  4.49 mGy
+  z =  3.75 cm:  5.25 mGy
+  z =  5.63 cm:  6.09 mGy
+  z =  7.13 cm:  7.42 mGy
+
+Cupping en el corte coronal z = 4.15 cm (adiposo + glandular, sin piel): centro (r < 1.4 cm) 4.78 mGy, periferia (r > 3.3 cm) 5.13 mGy
+
+Guardado: phantom4_dosis_mGy.npy, phantom4_dosis_mGy.raw + .mhd (abre el .mhd en ParaView o 3D Slicer)
+Escrito phantom4_dosis_cortes.png
+
+real	0m21.806s
+user	0m13.095s
+sys	0m5.283s
