@@ -271,7 +271,7 @@ def main():
     import matplotlib.pyplot as plt
     cmap = copy.copy(plt.get_cmap("inferno"))
 
-    vistas = [("Vista 3D", False), ("Vista 3D con corte lateral", True)]
+    vistas = [("3D view", False), ("3D view with lateral cut", True)]
     imgs = []
     if not articulo:
         for titulo, corte in vistas:
@@ -279,9 +279,9 @@ def main():
                                         args.luz, cmap, args.vmin, args.vmax)))
             print(f"  {titulo}: {imgs[-1].shape[1]} x {imgs[-1].shape[0]} píxeles")
         norma = plt.Normalize(args.vmin, args.vmax)
-        etiqueta = "Dosis absorbida (mGy)"
-        titulo_fig = (f"Phantom 4, escáner 3: dosis 3D (MGD = 5 mGy; escala {args.vmin:g}–{args.vmax:g} mGy; "
-                      "pared torácica arriba)")
+        etiqueta = "Absorbed dose (mGy)"
+        titulo_fig = (f"Phantom 4, scanner 3: 3D dose (MGD = 5 mGy; scale {args.vmin:g}–{args.vmax:g} mGy; "
+                      "chest wall at the top)")
         salida = f"{p}_vista3d.png"
     else:
         brillos = [render_acumulado(Dc, fr, args.emision, args.absorcion, paso, args.inclinacion,
@@ -294,9 +294,9 @@ def main():
             imgs.append(recortar(cmap(np.clip(b / tope, 0, 1))[..., :3] * (b > 0)[..., None]))
             print(f"  {titulo}: {imgs[-1].shape[1]} x {imgs[-1].shape[0]} píxeles")
         norma = plt.Normalize(0, tope)
-        etiqueta = "Brillo acumulado (u.a.): dosis × espesor atravesado"
-        titulo_fig = ("Phantom 4, escáner 3: render estilo artículo (MGD = 5 mGy; el brillo se acumula "
-                      "a lo largo de la vista; no es una escala de dosis)")
+        etiqueta = "Accumulated brightness (a.u.): dose × traversed thickness"
+        titulo_fig = ("Phantom 4, scanner 3: article-style rendering (MGD = 5 mGy; brightness accumulates "
+                      "along the line of sight; not a dose scale)")
         salida = f"{p}_vista3d_articulo.png"
 
     fig, axs = plt.subplots(1, 2, figsize=(12, 6.2), facecolor="black")

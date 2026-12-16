@@ -239,12 +239,12 @@ def main():
                 (mu["adipose"] - 0.05, mu["skin"] + 0.02)]
     kz = int(nz * 0.3)
     jy = int(np.argmax((lab_r == 2).sum(axis=(0, 2))))
-    cortes = [("Coronal (z = {:.1f} cm de la pared)".format((kz + 0.5) * esp[2]), lambda V: V[kz], (esp[0], esp[1])),
-              ("Sagital (por el centro)", lambda V: V[:, :, nx // 2], (esp[1], esp[2])),
-              ("Axial (plano con más glándula)", lambda V: V[:, jy, :], (esp[0], esp[2]))]
+    cortes = [("Coronal (z = {:.1f} cm from the chest wall)".format((kz + 0.5) * esp[2]), lambda V: V[kz], (esp[0], esp[1])),
+              ("Sagittal (through the center)", lambda V: V[:, :, nx // 2], (esp[1], esp[2])),
+              ("Axial (most glandular plane)", lambda V: V[:, jy, :], (esp[0], esp[2]))]
     fig, axs = plt.subplots(2, 3, figsize=(13, 8.2), facecolor="black")
     for col, (titulo, corte, (ex, ey)) in enumerate(cortes):
-        for fila, (V, nombre) in enumerate(((vol, "CT simulado (MC-GPU + FDK)"), (ideal, f"Imagen ideal (μ a {args.energia_kev:g} keV)"))):
+        for fila, (V, nombre) in enumerate(((vol, "Simulated CT (MC-GPU + FDK)"), (ideal, f"Ideal image (μ at {args.energia_kev:g} keV)"))):
             a = axs[fila, col]
             img = corte(V)
             a.imshow(img, cmap="gray", vmin=ventanas[fila][0], vmax=ventanas[fila][1], origin="upper",
@@ -257,10 +257,10 @@ def main():
         cb = fig.colorbar(sm, ax=list(axs[fila]), shrink=0.85, pad=0.02)
         cb.set_label("μ (1/cm)", color="white")
         cb.ax.yaxis.set_tick_params(color="white", labelcolor="white")
-    dosis = (f"{c['historias_por_proyeccion']:.1e} historias por proyección" if c.get("historias_a_mano")
+    dosis = (f"{c['historias_por_proyeccion']:.1e} histories per projection" if c.get("historias_a_mano")
              else f"MGD ≈ {5 * c['fraccion_dosis']:g} mGy")
-    fig.suptitle(f"{p}: CT de mama simulado con MC-GPU, {nproj} proyecciones, {dosis}; "
-                 "pared torácica arriba", color="white")
+    fig.suptitle(f"{p}: breast CT simulated with MC-GPU, {nproj} projections, {dosis}; "
+                 "chest wall at the top", color="white")
     fig.savefig(f"{p}_ct_cortes.png", dpi=150, facecolor="black")
     print(f"Escrito {p}_ct_cortes.png")
 

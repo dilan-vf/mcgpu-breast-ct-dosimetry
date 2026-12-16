@@ -95,9 +95,9 @@ def main():
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6, 3.5))
     ax.step(k[sel], phi / phi.max(), where="mid")
-    ax.set_xlabel("Energía (keV)")
-    ax.set_ylabel("Fluencia relativa")
-    ax.set_title(f"W {args.kv:.0f} kV + {al:.2f} mm Al: HVL {hvl:.2f} mm Al, E media {emean:.1f} keV", fontsize=9)
+    ax.set_xlabel("Energy (keV)")
+    ax.set_ylabel("Relative fluence")
+    ax.set_title(f"W {args.kv:.0f} kV + {al:.2f} mm Al: HVL {hvl:.2f} mm Al, mean energy {emean:.1f} keV", fontsize=9)
     fig.tight_layout()
     fig.savefig(f"{nombre}.png", dpi=120)
     print(f"Escrito {nombre}.png")

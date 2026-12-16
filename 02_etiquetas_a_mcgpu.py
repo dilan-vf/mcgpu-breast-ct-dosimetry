@@ -83,14 +83,14 @@ def figura_cortes(vol, ruta, titulo, vox_cm, lado):
     dx, dy, dz = vox_cm
     fig, ax = plt.subplots(1, 3, figsize=(12, 4))
     ax[0].imshow(vol[nz // 2], cmap=cmap, vmin=0, vmax=3, aspect=dy / dx)
-    ax[0].set_title(f"coronal (corte central)")
+    ax[0].set_title(f"coronal (central slice)")
     ax[1].imshow(vol[:, ny // 2, :], cmap=cmap, vmin=0, vmax=3, aspect=dz / dx, origin="lower")
-    ax[1].set_title("axial (pared torácica abajo)")
+    ax[1].set_title("axial (chest wall at the bottom)")
     ax[2].imshow(vol[:, :, nx // 2], cmap=cmap, vmin=0, vmax=3, aspect=dz / dy, origin="lower")
-    ax[2].set_title("sagital (pared torácica abajo)")
+    ax[2].set_title("sagittal (chest wall at the bottom)")
     for a in ax:
         a.set_xticks([]); a.set_yticks([])
-    fig.suptitle(titulo + "  (negro aire, gris oscuro adiposo, gris claro glandular, blanco piel)", fontsize=9)
+    fig.suptitle(titulo + "  (black air, dark gray adipose, light gray glandular, white skin)", fontsize=9)
     fig.tight_layout()
     fig.savefig(ruta, dpi=110)
 

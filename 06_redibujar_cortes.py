@@ -60,7 +60,7 @@ def main():
     cortes = [
         (np.ma.masked_where(lab[zcor] == 0, D[zcor]), f"Coronal (z = {zcor*dz:.1f} cm)", dy / dx, "upper"),
         (np.ma.masked_where(lab[:, yc, :] == 0, D[:, yc, :]), "Axial", dz / dx, "lower"),
-        (np.ma.masked_where(lab[:, :, xc] == 0, D[:, :, xc]), "Sagital", dz / dy, "lower"),
+        (np.ma.masked_where(lab[:, :, xc] == 0, D[:, :, xc]), "Sagittal", dz / dy, "lower"),
     ]
     npan = 4 if args.perfil else 3
     fig, ax = plt.subplots(1, npan, figsize=(4.4 * npan, 4.8), facecolor="black")
@@ -84,23 +84,23 @@ def main():
                 zs.append(z * dz); dg.append(D[z][g].mean()); da.append(D[z][ad].mean())
         a.set_facecolor("black")
         a.plot(zs, dg, color="#f4a259", label="glandular")
-        a.plot(zs, da, color="#b07cc6", label="adiposo")
+        a.plot(zs, da, color="#b07cc6", label="adipose")
         a.axhline(D[lab == 2].mean(), color="white", lw=0.8, ls="--", label="MGD")
-        a.set_xlabel("distancia a la pared torácica (cm)", color="white")
-        a.set_ylabel("dosis media en el corte (mGy)", color="white")
+        a.set_xlabel("distance from the chest wall (cm)", color="white")
+        a.set_ylabel("mean dose in the slice (mGy)", color="white")
         a.tick_params(colors="white")
         for s in a.spines.values():
             s.set_color("white")
         ley = a.legend(frameon=False)
         for t in ley.get_texts():          # compatible con matplotlib antiguos
             t.set_color("white")
-        a.set_title("Perfil de profundidad", color="white")
+        a.set_title("Depth profile", color="white")
 
     cb = fig.colorbar(im, ax=ax[:3], shrink=0.85, pad=0.02)
-    cb.set_label("Dosis absorbida (mGy)", color="white")
+    cb.set_label("Absorbed dose (mGy)", color="white")
     cb.ax.yaxis.set_tick_params(color="white", labelcolor="white")
-    fig.suptitle(f"Phantom 4, escáner 3 (49 kV), MGD = {D[lab == 2].mean():.2f} mGy  -  "
-                 f"escala {args.vmin:g} a {args.vmax:g} mGy", color="white")
+    fig.suptitle(f"Phantom 4, scanner 3 (49 kV), MGD = {D[lab == 2].mean():.2f} mGy  -  "
+                 f"scale {args.vmin:g} to {args.vmax:g} mGy", color="white")
     salida = args.salida or f"{args.prefijo}_cortes_{args.vmin:g}-{args.vmax:g}mGy_z{args.zfrac:g}.png"
     fig.savefig(salida, dpi=150, facecolor="black")
     print(f"Escrito {salida}")

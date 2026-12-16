@@ -138,7 +138,7 @@ def main():
     cortes = [
         (np.ma.masked_where(lab[zcor] == 0, D[zcor]), "Coronal", dy / dx, "upper"),
         (np.ma.masked_where(lab[:, yc, :] == 0, D[:, yc, :]), "Axial", dz / dx, "lower"),
-        (np.ma.masked_where(lab[:, :, xc] == 0, D[:, :, xc]), "Sagital", dz / dy, "lower"),
+        (np.ma.masked_where(lab[:, :, xc] == 0, D[:, :, xc]), "Sagittal", dz / dy, "lower"),
     ]
     fig, ax = plt.subplots(1, 3, figsize=(13, 4.6), facecolor="black")
     for a, (img, titulo, asp, origen) in zip(ax, cortes):
@@ -148,10 +148,10 @@ def main():
         a.set_xticks([]); a.set_yticks([])
         a.set_facecolor("black")
     cb = fig.colorbar(im, ax=ax, shrink=0.85, pad=0.02)
-    cb.set_label("Dosis absorbida (mGy)", color="white")
+    cb.set_label("Absorbed dose (mGy)", color="white")
     cb.ax.yaxis.set_tick_params(color="white", labelcolor="white")
-    fig.suptitle(f"Phantom 4, escáner 3 (49 kV), MGD = {args.mgd:g} mGy - MC-GPU en Kabré, "
-                 f"{n} lotes, {hist_total:.1e} historias", color="white")
+    fig.suptitle(f"Phantom 4, scanner 3 (49 kV), MGD = {args.mgd:g} mGy - MC-GPU on Kabré, "
+                 f"{n} batches, {hist_total:.1e} histories", color="white")
     fig.savefig(f"{sal}_cortes.png", dpi=150, facecolor="black")
     print(f"Escrito {sal}_cortes.png")
 
