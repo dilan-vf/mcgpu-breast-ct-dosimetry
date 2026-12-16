@@ -172,8 +172,8 @@ def main():
         "dmax": args.dmax,
         "mu": [mu["adipose"], mu["glandular"], mu["skin"]],
         "energia_kev": args.energia_kev,
-        "titulo": "Phantom 4 · escáner 3 (Koning, 49 kV) · visor 3D de dosis y anatomía",
-        "subtitulo": "MC-GPU v1.3 en Kabré (CeNAT) · 6 × 10¹² historias · MGD normalizada a 5 mGy",
+        "titulo": "Phantom 4 · scanner 3 (Koning, 49 kV) · 3D dose and anatomy viewer",
+        "subtitulo": "MC-GPU v1.3 on Kabré (CeNAT) · 6 × 10¹² histories · MGD normalized to 5 mGy",
     }
     # --- CT simulado (opcional): mu reconstruido en la misma rejilla del visor ---
     import os
@@ -200,11 +200,11 @@ def main():
 
 
 PLANTILLA = r"""<!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Phantom 4: dosis 3D interactiva</title>
+<title>Phantom 4: interactive 3D dose</title>
 <style>
   :root { --fondo:#000; --panel:rgba(18,18,22,.88); --borde:#33333b; --texto:#e8e8ec; --tenue:#9a9aa6; --acento:#f4a340; }
   * { box-sizing:border-box; }
@@ -260,78 +260,78 @@ PLANTILLA = r"""<!DOCTYPE html>
 <div id="encabezado"><h1 id="titulo"></h1><p id="subtitulo"></p></div>
 
 <aside id="panel">
-  <button id="plegar">Mostrar / ocultar controles</button>
-  <h2>Vistas</h2>
+  <button id="plegar">Show / hide controls</button>
+  <h2>Views</h2>
   <div class="botones" id="vistas">
-    <button data-vista="completa">Completa</button>
-    <button data-vista="corte">Corte lateral</button>
-    <button data-vista="glandula">Solo glándula</button>
-    <button data-vista="coronal">Corte coronal</button>
-    <button data-vista="articulo">Estilo artículo</button>
-    <button data-vista="anatomia">Anatomía</button>
-    <button data-vista="ct" class="soloCt">CT simulado</button>
+    <button data-vista="completa">Full</button>
+    <button data-vista="corte">Lateral cut</button>
+    <button data-vista="glandula">Gland only</button>
+    <button data-vista="coronal">Coronal cut</button>
+    <button data-vista="articulo">Article style</button>
+    <button data-vista="anatomia">Anatomy</button>
+    <button data-vista="ct" class="soloCt">Simulated CT</button>
   </div>
 
-  <h2>Modo</h2>
+  <h2>Mode</h2>
   <div class="modo">
-    <button id="modoLocal" class="activo">Dosis</button>
-    <button id="modoMu">Anatomía (μ)</button>
-    <button id="modoCt" class="soloCt">CT simulado</button>
-    <button id="modoArt">Estilo artículo</button>
+    <button id="modoLocal" class="activo">Dose</button>
+    <button id="modoMu">Anatomy (μ)</button>
+    <button id="modoCt" class="soloCt">Simulated CT</button>
+    <button id="modoArt">Article style</button>
   </div>
   <p class="nota" id="notaModo"></p>
 
-  <h2>Escala de color</h2>
+  <h2>Color scale</h2>
   <div id="escalaLocal">
-    <div class="fila"><label for="vmin">Mínimo</label><input type="range" id="vmin" min="0" max="12" step="0.1"><output id="ovmin"></output></div>
-    <div class="fila"><label for="vmax">Máximo</label><input type="range" id="vmax" min="1" max="12.7" step="0.1"><output id="ovmax"></output></div>
+    <div class="fila"><label for="vmin">Minimum</label><input type="range" id="vmin" min="0" max="12" step="0.1"><output id="ovmin"></output></div>
+    <div class="fila"><label for="vmax">Maximum</label><input type="range" id="vmax" min="1" max="12.7" step="0.1"><output id="ovmax"></output></div>
   </div>
   <div id="escalaMu" hidden>
-    <div class="fila"><label for="mmin">Mínimo</label><input type="range" id="mmin" min="0" max="0.7" step="0.005"><output id="ommin"></output></div>
-    <div class="fila"><label for="mmax">Máximo</label><input type="range" id="mmax" min="0.05" max="0.8" step="0.005"><output id="ommax"></output></div>
+    <div class="fila"><label for="mmin">Minimum</label><input type="range" id="mmin" min="0" max="0.7" step="0.005"><output id="ommin"></output></div>
+    <div class="fila"><label for="mmax">Maximum</label><input type="range" id="mmax" min="0.05" max="0.8" step="0.005"><output id="ommax"></output></div>
   </div>
   <div id="escalaArt" hidden>
-    <div class="fila"><label for="iref">Tope</label><input type="range" id="iref" min="2" max="20" step="0.1"><output id="oiref"></output></div>
+    <div class="fila"><label for="iref">Cap</label><input type="range" id="iref" min="2" max="20" step="0.1"><output id="oiref"></output></div>
   </div>
 
   <div id="opacidadCt" hidden>
-    <h2>Opacidad (1/mm)</h2>
+    <h2>Opacity (1/mm)</h2>
     <div class="fila"><label for="kct">CT</label><input type="range" id="kct" min="0" max="2" step="0.01"><output id="okct"></output></div>
   </div>
   <div id="opacidadTejidos">
-  <h2>Opacidad por tejido (1/mm)</h2>
-  <div class="fila"><label for="ka">Adiposo</label><input type="range" id="ka" min="0" max="0.1" step="0.001"><output id="oka"></output></div>
+  <h2>Opacity per tissue (1/mm)</h2>
+  <div class="fila"><label for="ka">Adipose</label><input type="range" id="ka" min="0" max="0.1" step="0.001"><output id="oka"></output></div>
   <div class="fila"><label for="kg">Glandular</label><input type="range" id="kg" min="0" max="1" step="0.005"><output id="okg"></output></div>
-  <div class="fila"><label for="ks">Piel</label><input type="range" id="ks" min="0" max="1" step="0.005"><output id="oks"></output></div>
+  <div class="fila"><label for="ks">Skin</label><input type="range" id="ks" min="0" max="1" step="0.005"><output id="oks"></output></div>
   </div>
 
-  <h2>Plano de corte</h2>
-  <div class="fila"><label for="ejeCorte">Eje</label>
+  <h2>Cut plane</h2>
+  <div class="fila"><label for="ejeCorte">Axis</label>
     <select id="ejeCorte" style="grid-column: span 2">
-      <option value="0">Sin corte</option>
-      <option value="3">Lateral (frente a la vista inicial)</option>
-      <option value="2">Lateral (de lado)</option>
-      <option value="1">Coronal (desde la pared torácica)</option>
+      <option value="0">No cut</option>
+      <option value="3">Lateral (front)</option>
+      <option value="2">Lateral (side)</option>
+      <option value="1">Coronal (from the chest wall)</option>
     </select></div>
-  <div class="fila"><label for="posCorte">Posición</label><input type="range" id="posCorte" min="0" max="1" step="0.005"><output id="oposCorte"></output></div>
+  <div class="fila"><label for="posCorte">Position</label><input type="range" id="posCorte" min="0" max="1" step="0.005"><output id="oposCorte"></output></div>
 
-  <h2>Imagen</h2>
-  <div class="fila"><label for="calidad">Calidad</label>
+  <h2>Image</h2>
+  <div class="fila"><label for="calidad">Quality</label>
     <select id="calidad" style="grid-column: span 2">
-      <option value="0.35">Alta</option>
+      <option value="0.35">High</option>
       <option value="0.6" selected>Normal</option>
-      <option value="1.0">Rápida</option>
+      <option value="1.0">Fast</option>
     </select></div>
   <div class="botones" style="margin-top:8px">
-    <button id="reiniciar">Reiniciar vista</button>
-    <button id="guardar">Guardar PNG</button>
+    <button id="reiniciar">Reset view</button>
+    <button id="guardar">Save PNG</button>
   </div>
-  <p class="nota">La dosis de cada vóxel es la del tejido que contiene (sin aire). Volumen remuestreado a <span id="tamVoxel"></span>.</p>
+  <p class="nota">Each voxel shows the dose of the tissue it contains (air excluded). Volume resampled to <span id="tamVoxel"></span>.</p>
 </aside>
 
 <div id="barra"><canvas id="lut" width="1" height="256"></canvas><div id="marcas"></div><div id="etiquetaBarra"></div></div>
-<div id="ayuda">Arrastre para rotar · rueda o pellizco para acercar · doble clic para reiniciar · pared torácica arriba</div>
-<div id="cargando">Cargando el volumen…</div>
+<div id="ayuda">Drag to rotate · scroll or pinch to zoom · double-click to reset · chest wall at the top</div>
+<div id="cargando">Loading the volume…</div>
 
 <script>
 const META = __META__;
@@ -489,8 +489,8 @@ async function iniciar() {
   $("titulo").textContent = META.titulo;
   $("subtitulo").textContent = META.subtitulo;
   $("tamVoxel").textContent = META.voxel_mm.map(v => v.toFixed(2)).join(" × ") + " mm";
-  if (!gl) { $("cargando").textContent = "Este navegador no tiene WebGL2. Pruebe con Chrome, Edge o Firefox actualizados."; return; }
-  if (typeof DecompressionStream === "undefined") { $("cargando").textContent = "Este navegador es demasiado antiguo (falta DecompressionStream)."; return; }
+  if (!gl) { $("cargando").textContent = "This browser does not support WebGL2. Try an up-to-date Chrome, Edge or Firefox."; return; }
+  if (typeof DecompressionStream === "undefined") { $("cargando").textContent = "This browser is too old (DecompressionStream is missing)."; return; }
 
   prog = gl.createProgram();
   gl.attachShader(prog, compilar(gl.VERTEX_SHADER, VS));
@@ -619,15 +619,15 @@ function actualizarMarcas() {
     s.textContent = "– " + (S.modo >= 2 ? v.toFixed(2) : Number.isInteger(v) ? v : v.toFixed(1));
     m.appendChild(s);
   }
-  $("etiquetaBarra").textContent = S.modo === 0 ? "Dosis absorbida (mGy)"
-    : S.modo === 2 ? "μ a " + META.energia_kev + " keV (1/cm)" : S.modo === 3 ? "μ reconstruido (1/cm)" : "Brillo acumulado (u.a.)";
+  $("etiquetaBarra").textContent = S.modo === 0 ? "Absorbed dose (mGy)"
+    : S.modo === 2 ? "μ at " + META.energia_kev + " keV (1/cm)" : S.modo === 3 ? "Reconstructed μ (1/cm)" : "Accumulated brightness (a.u.)";
   $("notaModo").textContent = S.modo === 0
-    ? "El color es la dosis del tejido en cada punto."
+    ? "The color is the tissue dose at each point."
     : S.modo === 3
-    ? "Lo que vería el escáner: μ reconstruido (FDK) de proyecciones simuladas con MC-GPU, con ruido, dispersión y endurecimiento del haz. La opacidad sale del propio valor de μ, sin usar las etiquetas."
+    ? "What the scanner would see: μ reconstructed (FDK) from projections simulated with MC-GPU, including noise, scatter and beam hardening. Opacity comes from the μ value itself, without the tissue labels."
     : S.modo === 2
-    ? "Imagen anatómica ideal: cada tejido con su coeficiente de atenuación (adiposo " + META.mu[0].toFixed(3) + ", glandular " + META.mu[1].toFixed(3) + ", piel " + META.mu[2].toFixed(3) + " 1/cm). Sin ruido ni artefactos."
-    : "Como la figura del artículo: el brillo se suma a lo largo de la vista (dosis × espesor). No es una escala de dosis.";
+    ? "Ideal anatomical image: each tissue with its attenuation coefficient (adipose " + META.mu[0].toFixed(3) + ", glandular " + META.mu[1].toFixed(3) + ", skin " + META.mu[2].toFixed(3) + " 1/cm). No noise or artifacts."
+    : "Like the article figure: brightness accumulates along the line of sight (dose × thickness). It is not a dose scale.";
   dibujarBarra();
 }
 
@@ -718,7 +718,7 @@ function conectarControles() {
 function zoom(f) { S.dist = Math.max(1.05 * radio, Math.min(6 * radio, S.dist * f)); }
 function reiniciarCamara() { S.yaw = 0; S.pitch = 25 * Math.PI / 180; S.dist = DIST0 * radio; pedirDibujo(false); }
 
-iniciar().catch(err => { $("cargando").textContent = "Error al iniciar el visor: " + err.message; console.error(err); });
+iniciar().catch(err => { $("cargando").textContent = "Could not start the viewer: " + err.message; console.error(err); });
 </script>
 </body>
 </html>
