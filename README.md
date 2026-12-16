@@ -132,4 +132,4 @@ The code written for this project is released under the MIT License (see `LICENS
 
 ## Author
 
-Dilan Vega Fernández, physicist (Universidad de Costa Rica).
+Dilan Vega Fernández, physicist (Universidad de Costa Rica). ORCID: [0009-0001-5359-5410](https://orcid.org/0009-0001-5359-5410)

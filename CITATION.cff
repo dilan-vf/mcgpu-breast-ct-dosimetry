@@ -1,0 +1,77 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "GPU Monte Carlo dosimetry of dedicated breast CT on an HPC cluster"
+abstract: >-
+  Voxel-level 3D dose map of a patient-derived breast phantom in a cone-beam
+  breast CT scanner, simulated with MC-GPU v1.3 on the Kabré supercomputer
+  (CeNAT, Costa Rica). Reproduces the dosimetry of Phantom 4 in scanner 3 of
+  Mettivier et al. (2024) and adds a simulated CT acquisition, an OpenMP FDK
+  reconstruction and an interactive WebGL 3D viewer.
+authors:
+  - given-names: Dilan
+    family-names: Vega Fernández
+    orcid: "https://orcid.org/0009-0001-5359-5410"
+version: 1.0.0
+date-released: 2026-12-15
+license: MIT
+repository-code: "https://github.com/dilan-vf/mcgpu-breast-ct-dosimetry"
+url: "https://dilan-vf.github.io/mcgpu-breast-ct-dosimetry/"
+keywords:
+  - Monte Carlo
+  - MC-GPU
+  - breast CT
+  - dosimetry
+  - medical physics
+  - GPU
+  - HPC
+  - CUDA
+  - OpenMP
+references:
+  - type: article
+    title: "Virtual dosimetry study with three cone-beam breast computed tomography scanners using a fast GPU-based Monte Carlo code"
+    authors:
+      - family-names: Mettivier
+        given-names: Giovanni
+      - name: "et al."
+    journal: "Physics in Medicine & Biology"
+    volume: 69
+    start: "045028"
+    year: 2024
+    doi: "10.1088/1361-6560/ad2012"
+  - type: article
+    title: "Accelerating Monte Carlo simulations of photon transport in a voxelized geometry using a massively parallel graphics processing unit"
+    authors:
+      - family-names: Badal
+        given-names: Andreu
+      - family-names: Badano
+        given-names: Aldo
+    journal: "Medical Physics"
+    volume: 36
+    start: 4878
+    end: 4880
+    year: 2009
+    doi: "10.1118/1.3231824"
+  - type: dataset
+    title: "Dataset of patient-derived 3D digital breast phantoms for research in breast computed tomography"
+    authors:
+      - family-names: Sarno
+        given-names: Antonio
+      - family-names: Mettivier
+        given-names: Giovanni
+      - family-names: di Franco
+        given-names: Francesca
+      - family-names: Varallo
+        given-names: Antonio
+      - family-names: Bliznakova
+        given-names: Kristina
+      - family-names: Hernandez
+        given-names: Andrew M.
+      - family-names: Boone
+        given-names: John M.
+      - family-names: Russo
+        given-names: Paolo
+    year: 2021
+    doi: "10.5281/zenodo.4529852"
+    url: "https://zenodo.org/records/4529852"
+    license: CC-BY-4.0
